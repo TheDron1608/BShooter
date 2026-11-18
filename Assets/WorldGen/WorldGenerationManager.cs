@@ -8,19 +8,16 @@ namespace Game.WorldGen
 {
     public class WorldGenerationManager : MonoBehaviour
     {
-        const string ACTIVE_WORLD_CHUNKS_GO_NAME = "World";
-
         public static WorldGenerationManager Instance;
 
         [SerializeField] private float _chunkSizeUnits = 9f;
         [SerializeField] private List<WorldChunk> _worldChunkPerfabs = new();
+        [SerializeField] private GameObject _playerCharacter;
 
         private List<WorldChunk> _totalWorldChunks = new();
         private List<WorldChunk> _activeWorldChunks = new();
         private List<WorldChunk> _unusedWorldChunks = new();
         private int _lastInitializedChunkIndex = 0;
-
-        public Transform ActiveWorldChunksContainer { get; private set; }
 
         private void Awake()
         {
@@ -33,8 +30,6 @@ namespace Game.WorldGen
             {
                 InitializeNewChunk();
             }
-
-            ActiveWorldChunksContainer = GameObject.Find(ACTIVE_WORLD_CHUNKS_GO_NAME).transform;
 
             GenerateStartChunk();
         }
@@ -66,7 +61,7 @@ namespace Game.WorldGen
             }
 
             chunk.transform.position = position;
-            chunk.transform.parent = ActiveWorldChunksContainer;
+            chunk.transform.parent = World.Instance.StaticObjects;
             chunk.gameObject.SetActive(true);
 
             _unusedWorldChunks.Remove(chunk);
@@ -89,6 +84,8 @@ namespace Game.WorldGen
                         ExtendChunk(_activeWorldChunks[j]);
                     }
                 }
+
+                randomChunk.SpawnPositions.PickRandomItem().SpawnObject(_playerCharacter);
             }
             else
             {

@@ -56,3 +56,4 @@ MonoBehaviour:
   - {fileID: 1583683727379644560, guid: 318654f6baeed8348888118ee7a82932, type: 3}
   - {fileID: 1583683727379644560, guid: 43836c40c4b56b1469eb9512ebedc3b1, type: 3}
   - {fileID: 1583683727379644560, guid: e3cf3cde677d8dd41a0ce2a56317989e, type: 3}
+  _playerCharacter: {fileID: 8587222510722778299, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
