@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
-    public class WorldChunk : MonoBehaviour
+    internal class WorldChunk : MonoBehaviour
     {
         [field: SerializeField] public List<WorldChunkConnection> Connections { get; private set; } = new();
         [field: SerializeField] public List<ObjectSpawnPosition> SpawnPositions { get; private set; } = new();

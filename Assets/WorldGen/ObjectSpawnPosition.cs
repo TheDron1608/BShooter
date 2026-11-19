@@ -2,7 +2,7 @@
 
 namespace Game.WorldGen
 {
-    public class ObjectSpawnPosition : MonoBehaviour
+    internal class ObjectSpawnPosition : MonoBehaviour
     {
         public GameObject SpawnObject(GameObject spawnObject)
         {

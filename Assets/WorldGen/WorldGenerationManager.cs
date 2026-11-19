@@ -6,10 +6,9 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
+    [DefaultExecutionOrder(ExecutionOrders.PREGENERATE_EXECUTION_ORDER)]
     public class WorldGenerationManager : MonoBehaviour
     {
-        public static WorldGenerationManager Instance;
-
         [SerializeField] private float _chunkSizeUnits = 9f;
         [SerializeField] private List<WorldChunk> _worldChunkPerfabs = new();
         [SerializeField] private GameObject _playerCharacter;
@@ -21,11 +20,6 @@ namespace Game.WorldGen
 
         private void Awake()
         {
-            if (Instance != null) throw new UnityException("limit of 1 Instance per scene");
-            Instance = this;
-
-            DontDestroyOnLoad(gameObject);
-
             for (int i = 0; i < _worldChunkPerfabs.Count; i++)
             {
                 InitializeNewChunk();
@@ -70,7 +64,7 @@ namespace Game.WorldGen
             return true;
         }
 
-        public void GenerateStartChunk(int iterations = 1)
+        private void GenerateStartChunk(int iterations = 1)
         {
             WorldChunk randomChunk = PickUnusedChunk();
 
@@ -93,7 +87,7 @@ namespace Game.WorldGen
             }
         }
 
-        public void ExtendChunk(WorldChunk chunk)
+        internal void ExtendChunk(WorldChunk chunk)
         {
             Vector3 chunkEulerAngle = chunk.transform.eulerAngles;
             foreach (WorldChunkConnection connection in chunk.Connections)
@@ -129,11 +123,6 @@ namespace Game.WorldGen
                 return InitializeNewChunk();
             }
             return randomChunk;
-        }
-
-        private void OnDestroy()
-        {
-            Instance = null;
         }
     }
 }
