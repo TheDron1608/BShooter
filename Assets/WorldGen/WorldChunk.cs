@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using Game.Render;
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.WorldGen
@@ -43,6 +45,10 @@ namespace Game.WorldGen
                 _visualMesh.sharedMesh = _autoConvertModel.transform.Find(VISUAL_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
                 _floorCollider.sharedMesh = _autoConvertModel.transform.Find(FLOOR_COLLISION_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
                 _wallCollider.sharedMesh = _autoConvertModel.transform.Find(WALL_COLLISION_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
+
+                _visualMesh.GetComponent<MeshRenderExtraData>().Editor_UpdateDataFromOriginalModel(_autoConvertModel.transform.Find(VISUAL_GO_NAME).GetComponent<MeshRenderer>());
+                EditorUtility.SetDirty(gameObject);
+
                 Debug.Log("updated auto mesh for: " + gameObject.name);
             }
         }

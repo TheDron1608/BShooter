@@ -658,11 +658,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5656987976010486875, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: '_materials.Array.data[1]'
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5656987976010486875, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: '_materials.Array.data[2]'
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6667204565281108812, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: m_LocalPosition.y

@@ -22,7 +22,6 @@ namespace Game.Render
 
         private void UpdateMaterialSet()
         {
-            Debug.Log(_materials.Count);
             Material[] newMaterials = new Material[_materials.Count];
             for (int i = 0; i < _materials.Count; i++)
             {
@@ -31,5 +30,30 @@ namespace Game.Render
 
             _meshRenderer.sharedMaterials = newMaterials;
         }
+
+#if UNITY_EDITOR
+        public void Editor_UpdateDataFromOriginalModel(MeshRenderer originalModel)
+        {
+            _materials.Clear();
+            foreach (Material originalModelMaterial in originalModel.sharedMaterials)
+            {
+                switch (originalModelMaterial.name)
+                {
+                    case "Floor":
+                        _materials.Add(WorldRenderManager.MaterialTypes.Floor); 
+                        break;
+                    case "Roof":
+                        _materials.Add(WorldRenderManager.MaterialTypes.Roof);
+                        break;
+                    case "Wall":
+                        _materials.Add(WorldRenderManager.MaterialTypes.Wall);
+                        break;
+                    default:
+                        Debug.LogError("not found valid value for material name: " +  originalModelMaterial.name + " from model: " + originalModel.transform.parent.name);
+                        return;
+                }
+            }
+        }
+#endif
     }
 }
