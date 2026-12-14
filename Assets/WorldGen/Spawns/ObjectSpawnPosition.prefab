@@ -44,5 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b3a6f83f2187d74abebcb2d1777ec65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.WorldGen.ObjectSpawnPosition
-  <SpawnType>k__BackingField: 0
-  _chunk: {fileID: 0}
+  <SpawnType>k__BackingField: -1

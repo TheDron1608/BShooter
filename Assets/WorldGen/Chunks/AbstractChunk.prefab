@@ -325,6 +325,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1387773400023943884}
   - component: {fileID: 8017960788358230833}
+  - component: {fileID: 4797321748341825799}
   m_Layer: 0
   m_Name: AbstractChunk
   m_TagString: Untagged
@@ -378,6 +379,20 @@ MonoBehaviour:
   _visualMesh: {fileID: 3621309940178598315}
   _floorCollider: {fileID: 1490343098949065215}
   _wallCollider: {fileID: 4749285957717425341}
+--- !u!114 &4797321748341825799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9019678272944075108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b8f2900d80f564e821d6c62e7bdb2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Pooling.PoolObject
+  Type: 100
+  IsMovableObject: 0
 --- !u!1001 &1222699730438430675
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 537870259831638940}
   - component: {fileID: 6284405121850171690}
   - component: {fileID: 6721659554494295879}
+  - component: {fileID: 1216555607933243806}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -219,3 +220,17 @@ MonoBehaviour:
   _moveInput: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _runInput: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _jumpInput: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &1216555607933243806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8587222510722778299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b8f2900d80f564e821d6c62e7bdb2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Pooling.PoolObject
+  Type: 200
+  IsMovableObject: 1

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1435239270485939062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4259509698018493452}
+  - component: {fileID: 2160736897880511611}
+  m_Layer: 0
+  m_Name: PoolingManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4259509698018493452
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435239270485939062}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2160736897880511611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435239270485939062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b97900f4170bfdf438ca18adc71f3a84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Pooling.PoolingManager
+  _prefabPool:
+  - key: 200
+    value:
+    - {fileID: 1216555607933243806, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
+  - key: 300
+    value:
+    - {fileID: 4644972969912880024, guid: 4ab6e403d1fcff241b4abe41b09a6476, type: 3}
+  - key: 100
+    value:
+    - {fileID: 4047708677844898470, guid: 8b0cb291a2dde4847af97ede985537df, type: 3}
+    - {fileID: 4047708677844898470, guid: c3e243bcbb826e04196d64ad4114d7b7, type: 3}
+    - {fileID: 4047708677844898470, guid: 93ed69467f99dd44d9af56c02f8cec5f, type: 3}
+    - {fileID: 4047708677844898470, guid: 0e6d093053e0ce04492fab284a36e4e2, type: 3}
+    - {fileID: 4047708677844898470, guid: 5bb9024adebb6cf43bec49032ac826e7, type: 3}
+    - {fileID: 4047708677844898470, guid: 6f4509b5ba85dfe468d1abaf1ad96209, type: 3}
+    - {fileID: 4047708677844898470, guid: e99a710779b723942a4c193ce6138ca2, type: 3}
+    - {fileID: 4047708677844898470, guid: 318654f6baeed8348888118ee7a82932, type: 3}
+    - {fileID: 4047708677844898470, guid: 43836c40c4b56b1469eb9512ebedc3b1, type: 3}
+    - {fileID: 4047708677844898470, guid: e3cf3cde677d8dd41a0ce2a56317989e, type: 3}

@@ -135,6 +135,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8681920957471176356, guid: cc225a798a7a2fa47a1c982c186599ef, type: 3}
+      propertyPath: Type
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 4184593356067211996, guid: cc225a798a7a2fa47a1c982c186599ef, type: 3}
       propertyPath: m_Name
       value: Light
