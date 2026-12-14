@@ -495,6 +495,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 06180a27c22e57346b70de190a3b5965, type: 3}
+--- !u!114 &2139469485782051742 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5401941486818305116, guid: 06180a27c22e57346b70de190a3b5965, type: 3}
+  m_PrefabInstance: {fileID: 6289102057954840514}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b3a6f83f2187d74abebcb2d1777ec65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.WorldGen.ObjectSpawnPosition
 --- !u!4 &6631879142216277942 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 814672083099062388, guid: 06180a27c22e57346b70de190a3b5965, type: 3}
@@ -594,7 +605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8017960788358230833, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: <SpawnPositions>k__BackingField.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8017960788358230833, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: '<SpawnPositions>k__BackingField.Array.data[0]'
@@ -624,6 +635,10 @@ PrefabInstance:
       propertyPath: '<SpawnPositions>k__BackingField.Array.data[6]'
       value: 
       objectReference: {fileID: 6118342643690529829}
+    - target: {fileID: 8017960788358230833, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: '<SpawnPositions>k__BackingField.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2139469485782051742}
     - target: {fileID: 9019678272944075108, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: m_Name
       value: WorldChunk9

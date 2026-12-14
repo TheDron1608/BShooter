@@ -44,22 +44,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b97900f4170bfdf438ca18adc71f3a84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Pooling.PoolingManager
-  _prefabPool:
-  - key: 200
-    value:
-    - {fileID: 1216555607933243806, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
-  - key: 300
-    value:
-    - {fileID: 4644972969912880024, guid: 4ab6e403d1fcff241b4abe41b09a6476, type: 3}
+  _pool:
   - key: 100
     value:
-    - {fileID: 4047708677844898470, guid: 8b0cb291a2dde4847af97ede985537df, type: 3}
-    - {fileID: 4047708677844898470, guid: c3e243bcbb826e04196d64ad4114d7b7, type: 3}
-    - {fileID: 4047708677844898470, guid: 93ed69467f99dd44d9af56c02f8cec5f, type: 3}
-    - {fileID: 4047708677844898470, guid: 0e6d093053e0ce04492fab284a36e4e2, type: 3}
-    - {fileID: 4047708677844898470, guid: 5bb9024adebb6cf43bec49032ac826e7, type: 3}
-    - {fileID: 4047708677844898470, guid: 6f4509b5ba85dfe468d1abaf1ad96209, type: 3}
-    - {fileID: 4047708677844898470, guid: e99a710779b723942a4c193ce6138ca2, type: 3}
-    - {fileID: 4047708677844898470, guid: 318654f6baeed8348888118ee7a82932, type: 3}
-    - {fileID: 4047708677844898470, guid: 43836c40c4b56b1469eb9512ebedc3b1, type: 3}
-    - {fileID: 4047708677844898470, guid: e3cf3cde677d8dd41a0ce2a56317989e, type: 3}
+      _prefabs:
+      - {fileID: 4047708677844898470, guid: 8b0cb291a2dde4847af97ede985537df, type: 3}
+      - {fileID: 4047708677844898470, guid: c3e243bcbb826e04196d64ad4114d7b7, type: 3}
+      - {fileID: 4047708677844898470, guid: 93ed69467f99dd44d9af56c02f8cec5f, type: 3}
+      - {fileID: 4047708677844898470, guid: 0e6d093053e0ce04492fab284a36e4e2, type: 3}
+      - {fileID: 4047708677844898470, guid: 5bb9024adebb6cf43bec49032ac826e7, type: 3}
+      - {fileID: 4047708677844898470, guid: 6f4509b5ba85dfe468d1abaf1ad96209, type: 3}
+      - {fileID: 4047708677844898470, guid: e99a710779b723942a4c193ce6138ca2, type: 3}
+      - {fileID: 4047708677844898470, guid: 318654f6baeed8348888118ee7a82932, type: 3}
+      - {fileID: 4047708677844898470, guid: 43836c40c4b56b1469eb9512ebedc3b1, type: 3}
+      - {fileID: 4047708677844898470, guid: e3cf3cde677d8dd41a0ce2a56317989e, type: 3}
+      _starPoolSize: 10
+  - key: 200
+    value:
+      _prefabs:
+      - {fileID: 1216555607933243806, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
+      _starPoolSize: 2
+  - key: 300
+    value:
+      _prefabs:
+      - {fileID: 4644972969912880024, guid: 4ab6e403d1fcff241b4abe41b09a6476, type: 3}
+      _starPoolSize: 15
