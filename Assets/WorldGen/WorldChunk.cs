@@ -5,10 +5,13 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
-    internal class WorldChunk : MonoBehaviour
+    public class WorldChunk : MonoBehaviour
     {
         [field: SerializeField] public List<WorldChunkConnection> Connections { get; private set; } = new();
         [field: SerializeField] public List<ObjectSpawnPosition> SpawnPositions { get; private set; } = new();
+
+        private List<GameObject> _spawnedObjects = new();
+        [SerializeField] private Transform _spawnedObjectsContainer;
 
         private void OnEnable()
         {
@@ -27,6 +30,13 @@ namespace Game.WorldGen
             }
             return result;
         }
+
+        public void AddSpawnedObject(GameObject go)
+        {
+            _spawnedObjects.Add(go);
+            go.transform.parent = _spawnedObjectsContainer;
+        }
+
 
 #if UNITY_EDITOR
         const string VISUAL_GO_NAME = "Visual";

@@ -1,17 +1,28 @@
 ﻿
 using Global;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 
 namespace Game.WorldGen
 {
-    [DefaultExecutionOrder(ExecutionOrders.PREGENERATE_EXECUTION_ORDER)]
+    [DefaultExecutionOrder(ExecutionOrders.WORLD_GENERATION_EXECUTION_ORDER)]
     public class WorldGenerationManager : MonoBehaviour
     {
+        public enum SpawnTypes
+        {
+            ENEMY,
+            LIGHT
+        }
+
+        public static WorldGenerationManager Instance;
+
         [SerializeField] private float _chunkSizeUnits = 9f;
         [SerializeField] private List<WorldChunk> _worldChunkPerfabs = new();
         [SerializeField] private GameObject _playerCharacter;
+        [SerializeField] private Dictionary<SpawnTypes, List<GameObject>> _avaibleSpawnObjects = new();
 
         private List<WorldChunk> _totalWorldChunks = new();
         private List<WorldChunk> _activeWorldChunks = new();
@@ -20,6 +31,9 @@ namespace Game.WorldGen
 
         private void Awake()
         {
+            if (Instance != null) throw new InvalidOperationException("WorldGenerationManager instance is already set");
+            Instance = this;
+
             for (int i = 0; i < _worldChunkPerfabs.Count; i++)
             {
                 InitializeNewChunk();
@@ -56,6 +70,12 @@ namespace Game.WorldGen
 
             chunk.transform.position = position;
             chunk.transform.parent = World.Instance.StaticObjects;
+
+            foreach (ObjectSpawnPosition spawn in chunk.SpawnPositions)
+            {
+                spawn.SpawnObject();
+            }
+
             chunk.gameObject.SetActive(true);
 
             _unusedWorldChunks.Remove(chunk);
@@ -79,7 +99,7 @@ namespace Game.WorldGen
                     }
                 }
 
-                randomChunk.SpawnPositions.PickRandomItem().SpawnObject(_playerCharacter);
+                randomChunk.SpawnPositions.Where(e => e.SpawnType == SpawnTypes.ENEMY).PickRandomItem().SpawnObject(_playerCharacter);
             }
             else
             {
@@ -87,7 +107,7 @@ namespace Game.WorldGen
             }
         }
 
-        internal void ExtendChunk(WorldChunk chunk)
+        public void ExtendChunk(WorldChunk chunk)
         {
             Vector3 chunkEulerAngle = chunk.transform.eulerAngles;
             foreach (WorldChunkConnection connection in chunk.Connections)
@@ -123,6 +143,24 @@ namespace Game.WorldGen
                 return InitializeNewChunk();
             }
             return randomChunk;
+        }
+
+        public GameObject PickSpawnObjectByType(SpawnTypes type)
+        {
+            if (_avaibleSpawnObjects.ContainsKey(type))
+            {
+                return _avaibleSpawnObjects[type].PickRandomItem();
+            }
+            else
+            {
+                Debug.LogWarning("not found valid key for type: " + type.ToString());
+                return null;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            Instance = null;
         }
     }
 }

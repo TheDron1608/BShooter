@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
-    internal class WorldChunkConnection : MonoBehaviour
+    public class WorldChunkConnection : MonoBehaviour
     {
         public WorldChunkConnection ConnectedTo { get; private set; }
         public WorldChunk Chunk { get; private set; }

@@ -46,14 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.WorldGen.WorldGenerationManager
   _chunkSizeUnits: 9
   _worldChunkPerfabs:
-  - {fileID: 1583683727379644560, guid: 8b0cb291a2dde4847af97ede985537df, type: 3}
-  - {fileID: 1583683727379644560, guid: c3e243bcbb826e04196d64ad4114d7b7, type: 3}
-  - {fileID: 1583683727379644560, guid: 93ed69467f99dd44d9af56c02f8cec5f, type: 3}
-  - {fileID: 1583683727379644560, guid: 0e6d093053e0ce04492fab284a36e4e2, type: 3}
-  - {fileID: 1583683727379644560, guid: 5bb9024adebb6cf43bec49032ac826e7, type: 3}
-  - {fileID: 1583683727379644560, guid: 6f4509b5ba85dfe468d1abaf1ad96209, type: 3}
-  - {fileID: 1583683727379644560, guid: e99a710779b723942a4c193ce6138ca2, type: 3}
-  - {fileID: 1583683727379644560, guid: 318654f6baeed8348888118ee7a82932, type: 3}
-  - {fileID: 1583683727379644560, guid: 43836c40c4b56b1469eb9512ebedc3b1, type: 3}
   - {fileID: 1583683727379644560, guid: e3cf3cde677d8dd41a0ce2a56317989e, type: 3}
   _playerCharacter: {fileID: 8587222510722778299, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
+  _avaibleSpawnObjects:
+  - key: 1
+    value:
+    - {fileID: 9072349517063587864, guid: 4ab6e403d1fcff241b4abe41b09a6476, type: 3}

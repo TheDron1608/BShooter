@@ -1,12 +1,29 @@
-﻿using UnityEngine;
+﻿using UnityEditor;
+using UnityEngine;
 
 namespace Game.WorldGen
 {
-    internal class ObjectSpawnPosition : MonoBehaviour
+    public class ObjectSpawnPosition : MonoBehaviour
     {
-        public GameObject SpawnObject(GameObject spawnObject)
+        [field: SerializeField] public WorldGenerationManager.SpawnTypes SpawnType { get; private set; }
+        public GameObject SpawnedObject { get; private set; } = null;
+
+        public GameObject SpawnObject(GameObject spawnObj)
         {
-            return Instantiate(spawnObject, transform.position, transform.rotation, World.Instance.MovableObjects);
+            if (spawnObj == null || SpawnedObject != null) return null;
+
+            SpawnedObject = Instantiate(spawnObj, transform.position, transform.rotation);
+            if (transform.parent.TryGetComponent(out WorldChunk chunk))
+            {
+                chunk.AddSpawnedObject(SpawnedObject);
+            }
+
+            return SpawnedObject;
+        }
+
+        public GameObject SpawnObject()
+        {
+            return SpawnObject(WorldGenerationManager.Instance.PickSpawnObjectByType(SpawnType));
         }
     }
 }

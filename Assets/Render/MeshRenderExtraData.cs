@@ -48,6 +48,9 @@ namespace Game.Render
                     case "Wall":
                         _materials.Add(WorldRenderManager.MaterialTypes.Wall);
                         break;
+                    case "Light":
+                        _materials.Add(WorldRenderManager.MaterialTypes.Light);
+                        break;
                     default:
                         Debug.LogError("not found valid value for material name: " +  originalModelMaterial.name + " from model: " + originalModel.transform.parent.name);
                         return;

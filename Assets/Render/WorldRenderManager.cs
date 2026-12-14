@@ -10,7 +10,8 @@ namespace Game.Render
         {
             Wall,
             Roof,
-            Floor
+            Floor,
+            Light
         }
 
 

@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Game
 {
-    [DefaultExecutionOrder(ExecutionOrders.PREGENERATE_EXECUTION_ORDER)]
     public class World : MonoBehaviour
     {
         public static World Instance = null;
@@ -12,7 +11,6 @@ namespace Game
         [field: SerializeField] public WorldGenerationManager WorldGen { get; private set; }
         [field: SerializeField] public WorldRenderManager WorldRender { get; private set; }
         [field: SerializeField] public Transform StaticObjects { get; private set; }
-        [field: SerializeField] public Transform MovableObjects { get; private set; }
 
         private void Awake()
         {

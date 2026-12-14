@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 2800000, guid: d58dea29266bdac49afb6a291dbeb78d, type: 3}
+        m_Texture: {fileID: 2800000, guid: f2208d787660be7499064d966bf4a8df, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RoughNess:

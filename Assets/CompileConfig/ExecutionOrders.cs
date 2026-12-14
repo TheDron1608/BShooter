@@ -2,6 +2,6 @@
 {
     public static class ExecutionOrders
     {
-        public const int PREGENERATE_EXECUTION_ORDER = -1;
+        public const int WORLD_GENERATION_EXECUTION_ORDER = 1;
     }
 }
