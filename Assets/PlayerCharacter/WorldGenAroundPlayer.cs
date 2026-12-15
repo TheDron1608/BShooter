@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Game.PlayerCharacter
 {
-    public class WorldGenAroundPlayer : MonoBehaviour, IPoolableInitializable
+    public class WorldGenAroundPlayer : MonoBehaviour, IWorldPoolObj
     {
         const float MIN_DISTANCE_TO_FORGET_CHUNK = 2.5f;
 

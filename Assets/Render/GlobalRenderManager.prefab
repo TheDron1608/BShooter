@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2571326692203545597
+--- !u!1 &3456455521423383968
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,22 +8,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 342054265460793962}
-  - component: {fileID: -318282137081428007}
+  - component: {fileID: 2258246013613760524}
+  - component: {fileID: 1049947293213856668}
   m_Layer: 0
-  m_Name: WorldRenderer
+  m_Name: GlobalRenderManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &342054265460793962
+--- !u!4 &2258246013613760524
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2571326692203545597}
+  m_GameObject: {fileID: 3456455521423383968}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -32,17 +32,15 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-318282137081428007
+--- !u!114 &1049947293213856668
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2571326692203545597}
+  m_GameObject: {fileID: 3456455521423383968}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a40ca4b8c48cd4e438261bb10d9ea42d, type: 3}
+  m_Script: {fileID: 11500000, guid: d7af36f024c43d64f99c950abbf7f756, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Render.WorldRenderManager
-  <CurrentMaterialSet>k__BackingField: {fileID: 11400000, guid: 290a6f8dfd63a814da967f56b56b3ca6, type: 2}
-  <MaterialSets>k__BackingField: []
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Render.GlobalRenderManager

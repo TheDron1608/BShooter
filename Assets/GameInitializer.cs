@@ -11,8 +11,8 @@ namespace Game
             World startWorld = WorldsManager.Instance.InitWorld();
             WorldsManager.Instance.SetMainWorld(startWorld);
 
-            WorldsManager.Instance.MainWorld.WorldGen.InitWorld();
-            WorldsManager.Instance.MainWorld.WorldGen.InitPlayer();
+            startWorld.WorldGen.InitWorld();
+            startWorld.WorldGen.InitPlayer();
         }
     }
 }

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
-    public class WorldChunk : MonoBehaviour, IPoolableInitializable
+    public class WorldChunk : MonoBehaviour, IWorldPoolObj
     {
         [field: SerializeField] public List<WorldChunkConnection> Connections { get; private set; } = new();
         [field: SerializeField] public List<PoolableObjectSpawner> SpawnPositions { get; private set; } = new();

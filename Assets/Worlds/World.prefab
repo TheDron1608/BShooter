@@ -122,6 +122,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1018468808771503340}
     m_Modifications:
+    - target: {fileID: -318282137081428007, guid: 0b5791a0690b06d44abd1fa042c0f954, type: 3}
+      propertyPath: _world
+      value: 
+      objectReference: {fileID: -7815575425936419790}
     - target: {fileID: 342054265460793962, guid: 0b5791a0690b06d44abd1fa042c0f954, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -164,7 +168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2571326692203545597, guid: 0b5791a0690b06d44abd1fa042c0f954, type: 3}
       propertyPath: m_Name
-      value: WorldRenderer
+      value: WorldRenderManager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

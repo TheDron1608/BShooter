@@ -7,6 +7,7 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
+    [DefaultExecutionOrder(ExecutionOrders.WORLD_GENERATION_MANAGER_INITIALIZATION_ORDER)]
     public class WorldGenerationManager : MonoBehaviour
     {
         [SerializeField] private World _world;

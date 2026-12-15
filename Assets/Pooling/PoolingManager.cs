@@ -46,7 +46,7 @@ namespace Game.Pooling
             {
                 if (poolObject == null) return;
 
-                foreach (var poolInitializable in poolObject.GetComponentsInChildren<IPoolableInitializable>())
+                foreach (var poolInitializable in poolObject.GetComponentsInChildren<IWorldPoolObj>())
                 {
                     poolInitializable.OnPoolObjectStashed();
                 }
@@ -74,7 +74,9 @@ namespace Game.Pooling
                 randomStoredObj.transform.rotation = rotation;
                 randomStoredObj.transform.parent = parent;
 
-                foreach (var poolInitializable in randomStoredObj.GetComponentsInChildren<IPoolableInitializable>())
+                randomStoredObj.transform.SetTagForAllChildren(world.Layer);
+
+                foreach (var poolInitializable in randomStoredObj.GetComponentsInChildren<IWorldPoolObj>())
                 {
                     poolInitializable.OnPoolObjectInitialized(world);
                 }

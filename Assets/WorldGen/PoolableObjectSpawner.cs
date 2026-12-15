@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.WorldGen
 {
-    public class PoolableObjectSpawner : MonoBehaviour, IPoolableInitializable
+    public class PoolableObjectSpawner : MonoBehaviour, IWorldPoolObj
     {
         [field: SerializeField] public PoolTypes SpawnType { get; private set; }
         public PoolObject SpawnedObject { get; private set; } = null;

@@ -2,7 +2,7 @@
 
 namespace Game.Pooling
 {
-    public interface IPoolableInitializable
+    public interface IWorldPoolObj
     {
         public void OnPoolObjectInitialized(World world);
         public void OnPoolObjectStashed();

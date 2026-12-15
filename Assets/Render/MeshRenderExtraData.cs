@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Render
 {
     [RequireComponent(typeof(MeshRenderer))]
-    internal class MeshRenderExtraData : MonoBehaviour, IPoolableInitializable
+    internal class MeshRenderExtraData : MonoBehaviour, IWorldPoolObj
     {
         private MeshRenderer _meshRenderer;
 
@@ -19,6 +19,8 @@ namespace Game.Render
 
         public void OnPoolObjectInitialized(World world)
         {
+            _meshRenderer.renderingLayerMask = world.WorldRender.MainRenderingMask;
+
             Material[] newMaterials = new Material[_materials.Count];
             for (int i = 0; i < _materials.Count; i++)
             {
