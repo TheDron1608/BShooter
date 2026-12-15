@@ -20,7 +20,10 @@ namespace Game.WorldGen
 
         public void OnPoolObjectStashed()
         {
-            RemoveObject();
+            if (SpawnedObject != null && !SpawnedObject.IsMovableObject)
+            {
+                RemoveObject();
+            }
         }
 
         public PoolObject SpawnObject()
@@ -28,6 +31,11 @@ namespace Game.WorldGen
             if (SpawnedObject != null) return null;
 
             SpawnedObject = PoolingManager.Instance.InitFreeObject(SpawnType, transform.position, transform.rotation, transform);
+            if (SpawnedObject.IsMovableObject)
+            {
+                SpawnedObject.transform.parent = World.Instance.DynamicObjects;
+            }
+
             return SpawnedObject;
         }
 

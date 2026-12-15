@@ -12,7 +12,6 @@ namespace Game.WorldGen
         [field: SerializeField] public List<PoolableObjectSpawner> SpawnPositions { get; private set; } = new();
 
         private List<GameObject> _spawnedObjects = new();
-        [SerializeField] private Transform _spawnedObjectsContainer;
 
         private void OnEnable()
         {
@@ -32,10 +31,15 @@ namespace Game.WorldGen
             return result;
         }
 
-        public void AddSpawnedObject(GameObject go)
+        public bool GetIsConnectedTo(WorldChunk otherChunk)
         {
-            _spawnedObjects.Add(go);
-            go.transform.parent = _spawnedObjectsContainer;
+            if (otherChunk == null) return false;
+
+            foreach (var connection in Connections)
+            {
+                if (connection.ConnectedTo?.Chunk == otherChunk) return true;
+            }
+            return false;
         }
 
         public void OnPoolObjectInitialized()

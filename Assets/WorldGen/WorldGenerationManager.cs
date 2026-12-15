@@ -9,13 +9,12 @@ namespace Game.WorldGen
 {
     public class WorldGenerationManager : MonoBehaviour
     {
-        [SerializeField] private float _chunkSizeUnits = 9f;
         private List<WorldChunk> _activeWorldChunks = new();
         public WorldChunk CurrentRootChunk { get; private set; }
 
         public void InitWorld(int iterations = 1)
         {
-            CurrentRootChunk = TrySpawnChunk(Vector3.zero);
+            CurrentRootChunk = TrySpawnChunk(Vector2Int.zero, 0f);
             if (CurrentRootChunk != null)
             {
                 for (int i = 0; i < iterations; i++)
@@ -41,36 +40,55 @@ namespace Game.WorldGen
             if (player == null) throw new InvalidOperationException("failed spawn player");
         }
 
-        private WorldChunk TrySpawnChunk(Vector3 position)
+        private WorldChunk TrySpawnChunk(Vector2Int chunkPosition, float yPosition)
         {
             foreach (WorldChunk activeChunk in _activeWorldChunks)
             {
-                if (
-                    math.abs(activeChunk.transform.position.x - position.x) < 0.00001f &&
-                    math.abs(activeChunk.transform.position.z - position.z) < 0.00001f
-                    )
+                if (activeChunk.transform.position.ToChunkPosition() == chunkPosition)
                 {
                     return null;
                 }
             }
 
-            WorldChunk chunk = PoolingManager.Instance.InitFreeObject(PoolTypes.Chunk, position, Quaternion.identity, World.Instance.StaticObjects).GetComponent<WorldChunk>();
+            WorldChunk chunk = PoolingManager.Instance.InitFreeObject(PoolTypes.Chunk, chunkPosition.FromChunkPosition(), Quaternion.identity, World.Instance.StaticObjects).GetComponent<WorldChunk>();
 
             _activeWorldChunks.Add(chunk);
 
             return chunk;
         }
 
+        private void RemoveChunk(WorldChunk chunk)
+        {
+            if (chunk == null) return;
+
+            PoolingManager.Instance.StashObject(chunk.GetComponent<PoolObject>());
+
+            _activeWorldChunks.Remove(chunk);
+        }
+
         public void ExtendChunk(WorldChunk chunk)
         {
+            if (chunk == null) return;
+
             CurrentRootChunk = chunk;
 
+            //removing unconnected to root chunk chunks
+            for (int i = 0; i < _activeWorldChunks.Count; i++)
+            {
+                if (_activeWorldChunks[i] != chunk && !_activeWorldChunks[i].GetIsConnectedTo(chunk))
+                {
+                    RemoveChunk(_activeWorldChunks[i]);
+                    i--;
+                }
+            }
+
+            //creating new chunks
             Vector3 chunkEulerAngle = chunk.transform.eulerAngles;
             foreach (WorldChunkConnection connection in chunk.Connections)
             {
                 if (connection.ConnectedTo != null) continue;
 
-                WorldChunk newChunk = TrySpawnChunk(chunk.transform.position + connection.GetDirectionAsVector() * _chunkSizeUnits);
+                WorldChunk newChunk = TrySpawnChunk(chunk.transform.position.ToChunkPosition() + connection.GetDirectionAsChunkPosition(), chunk.transform.position.y);
 
                 if (newChunk != null)
                 {
@@ -91,6 +109,18 @@ namespace Game.WorldGen
                     Debug.LogWarning("Failed connect chunks: " + chunk.name + " with " + newChunk.name);
                 }
             }
+        }
+
+        public WorldChunk GetChunkByChunkPosition(Vector2Int chunkPosition)
+        {
+            foreach (var chunk in _activeWorldChunks)
+            {
+                if (chunk.transform.position.ToChunkPosition() == chunkPosition)
+                {
+                    return chunk;
+                }
+            }
+            return null;
         }
     }
 }

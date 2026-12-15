@@ -2,7 +2,8 @@
 {
     public static class ExecutionOrders
     {
+        public const int WORLD_INITALIZATION_ORDER = 0;
         public const int POOL_OBJECTS_INITIALIZATION_ORDER = 1;
-        public const int GAME_INITIALIZATION_ORDER = 10;
+        public const int GAMEPLAY_INITIALIZATION_ORDER = 10;
     }
 }

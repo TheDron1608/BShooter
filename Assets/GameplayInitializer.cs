@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Assets
 {
-    [DefaultExecutionOrder(ExecutionOrders.GAME_INITIALIZATION_ORDER)]
+    [DefaultExecutionOrder(ExecutionOrders.GAMEPLAY_INITIALIZATION_ORDER)]
     public class GameplayInitializer : MonoBehaviour
     {
         private void Awake()

@@ -9,6 +9,26 @@ namespace Game.WorldGen
         public WorldChunkConnection ConnectedTo { get; private set; }
         public WorldChunk Chunk { get; private set; }
 
+        public Vector2Int GetDirectionAsChunkPosition()
+        {
+            switch (math.round(transform.rotation.eulerAngles.y))
+            {
+                case 0f:
+                    return Vector2Int.up;
+                case 180f:
+                case -180f:
+                    return Vector2Int.down;
+                case 90f:
+                case -270f:
+                    return Vector2Int.right;
+                case -90f:
+                case 270f:
+                    return Vector2Int.left;
+                default:
+                    throw new Exception("not found valid value for y rotation: " + transform.rotation.eulerAngles.y);
+            }
+        }
+
         public Vector3 GetDirectionAsVector()
         {
             switch (math.round(transform.rotation.eulerAngles.y))

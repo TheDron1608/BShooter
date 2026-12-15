@@ -51,7 +51,7 @@ MonoBehaviour:
   <WorldGen>k__BackingField: {fileID: 7947413260466459963}
   <WorldRender>k__BackingField: {fileID: 7769439544001237003}
   <StaticObjects>k__BackingField: {fileID: 5109284574332945675}
-  <MovableObjects>k__BackingField: {fileID: 7385552447509911243}
+  <DynamicObjects>k__BackingField: {fileID: 7385552447509911243}
 --- !u!1 &2081742332171611550
 GameObject:
   m_ObjectHideFlags: 0
@@ -62,7 +62,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7385552447509911243}
   m_Layer: 0
-  m_Name: MovableObjectsContainer
+  m_Name: DynamicObjectsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
