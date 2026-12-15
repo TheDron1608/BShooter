@@ -1,5 +1,5 @@
 ﻿using Game.Pooling;
-using UnityEditor;
+using Game.Worlds;
 using UnityEngine;
 
 namespace Game.WorldGen
@@ -10,8 +10,11 @@ namespace Game.WorldGen
         public PoolObject SpawnedObject { get; private set; } = null;
         public bool SpawnOnInit = false;
 
-        public void OnPoolObjectInitialized()
+        private World _world;
+
+        public void OnPoolObjectInitialized(World world)
         {
+            _world = world;
             if (SpawnOnInit)
             {
                 SpawnObject();
@@ -24,16 +27,17 @@ namespace Game.WorldGen
             {
                 RemoveObject();
             }
+            _world = null;
         }
 
         public PoolObject SpawnObject()
         {
             if (SpawnedObject != null) return null;
 
-            SpawnedObject = PoolingManager.Instance.InitFreeObject(SpawnType, transform.position, transform.rotation, transform);
+            SpawnedObject = PoolingManager.Instance.InitFreeObject(_world, SpawnType, transform.position, transform.rotation, transform);
             if (SpawnedObject.IsMovableObject)
             {
-                SpawnedObject.transform.parent = World.Instance.DynamicObjects;
+                SpawnedObject.transform.parent = _world.DynamicObjects;
             }
 
             return SpawnedObject;

@@ -1,4 +1,5 @@
 ﻿using Game.Pooling;
+using Game.Worlds;
 using Global;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,8 @@ namespace Game.WorldGen
 {
     public class WorldGenerationManager : MonoBehaviour
     {
+        [SerializeField] private World _world;
+
         public List<WorldChunk> ActiveWorldChunks { get; private set; } = new();
 
         public void InitWorld()
@@ -36,7 +39,7 @@ namespace Game.WorldGen
                 }
             }
 
-            WorldChunk chunk = PoolingManager.Instance.InitFreeObject(PoolTypes.Chunk, chunkPosition.FromChunkPosition(), Quaternion.identity, World.Instance.StaticObjects).GetComponent<WorldChunk>();
+            WorldChunk chunk = PoolingManager.Instance.InitFreeObject(_world, PoolTypes.Chunk, chunkPosition.FromChunkPosition(), Quaternion.identity, _world.StaticObjects).GetComponent<WorldChunk>();
 
             ActiveWorldChunks.Add(chunk);
 

@@ -1,10 +1,12 @@
+using Game.Pooling;
+using Game.Worlds;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Render
 {
     [RequireComponent(typeof(MeshRenderer))]
-    internal class MeshRenderExtraData : MonoBehaviour
+    internal class MeshRenderExtraData : MonoBehaviour, IPoolableInitializable
     {
         private MeshRenderer _meshRenderer;
 
@@ -15,20 +17,20 @@ namespace Game.Render
             _meshRenderer = GetComponent<MeshRenderer>();
         }
 
-        private void OnEnable()
-        {
-            UpdateMaterialSet();
-        }
-
-        private void UpdateMaterialSet()
+        public void OnPoolObjectInitialized(World world)
         {
             Material[] newMaterials = new Material[_materials.Count];
             for (int i = 0; i < _materials.Count; i++)
             {
-                newMaterials[i] = World.Instance.WorldRender.CurrentMaterialSet.GetMaterialByType(_materials[i]);
+                newMaterials[i] = world.WorldRender.CurrentMaterialSet.GetMaterialByType(_materials[i]);
             }
 
             _meshRenderer.sharedMaterials = newMaterials;
+        }
+
+        public void OnPoolObjectStashed()
+        {
+            
         }
 
 #if UNITY_EDITOR
@@ -40,7 +42,7 @@ namespace Game.Render
                 switch (originalModelMaterial.name)
                 {
                     case "Floor":
-                        _materials.Add(WorldRenderManager.MaterialTypes.Floor); 
+                        _materials.Add(WorldRenderManager.MaterialTypes.Floor);
                         break;
                     case "Roof":
                         _materials.Add(WorldRenderManager.MaterialTypes.Roof);
@@ -52,7 +54,7 @@ namespace Game.Render
                         _materials.Add(WorldRenderManager.MaterialTypes.Light);
                         break;
                     default:
-                        Debug.LogError("not found valid value for material name: " +  originalModelMaterial.name + " from model: " + originalModel.transform.parent.name);
+                        Debug.LogError("not found valid value for material name: " + originalModelMaterial.name + " from model: " + originalModel.transform.parent.name);
                         return;
                 }
             }

@@ -1,4 +1,5 @@
-﻿using Global;
+﻿using Game.Worlds;
+using Global;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -57,7 +58,7 @@ namespace Game.Pooling
                 _activePoolObjs.Remove(poolObject);
             }
 
-            public PoolObject InitFreeObject(Vector3 position, Quaternion rotation, Transform parent)
+            public PoolObject InitFreeObject(World world, Vector3 position, Quaternion rotation, Transform parent)
             {
                 if (_prefabs.Count == 0)
                 {
@@ -75,7 +76,7 @@ namespace Game.Pooling
 
                 foreach (var poolInitializable in randomStoredObj.GetComponentsInChildren<IPoolableInitializable>())
                 {
-                    poolInitializable.OnPoolObjectInitialized();
+                    poolInitializable.OnPoolObjectInitialized(world);
                 }
 
                 randomStoredObj.gameObject.SetActive(true);
@@ -119,9 +120,9 @@ namespace Game.Pooling
             _pool[poolObject.Type].StashObject(poolObject);
         }
 
-        public PoolObject InitFreeObject(PoolTypes type, Vector3 position, Quaternion rotation, Transform parent)
+        public PoolObject InitFreeObject(World world, PoolTypes type, Vector3 position, Quaternion rotation, Transform parent)
         {
-            return _pool[type].InitFreeObject(position, rotation, parent);
+            return _pool[type].InitFreeObject(world, position, rotation, parent);
         }
     }
 }

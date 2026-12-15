@@ -1,5 +1,6 @@
 ﻿using Game.Pooling;
 using Game.Render;
+using Game.Worlds;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -12,14 +13,6 @@ namespace Game.WorldGen
         [field: SerializeField] public List<PoolableObjectSpawner> SpawnPositions { get; private set; } = new();
 
         private List<GameObject> _spawnedObjects = new();
-
-        private void OnEnable()
-        {
-            foreach (WorldChunkConnection connection in Connections)
-            {
-                connection.Disconnect();
-            }
-        }
 
         public List<WorldChunkConnection> GetFreeConnections()
         {
@@ -42,7 +35,7 @@ namespace Game.WorldGen
             return false;
         }
 
-        public void OnPoolObjectInitialized()
+        public void OnPoolObjectInitialized(World world)
         {
             
         }

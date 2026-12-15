@@ -195,6 +195,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1018468808771503340}
     m_Modifications:
+    - target: {fileID: -7490053348216066939, guid: 2193d1ad80add8f4483d404c7c8f11be, type: 3}
+      propertyPath: _world
+      value: 
+      objectReference: {fileID: -7815575425936419790}
     - target: {fileID: 4243799702183243176, guid: 2193d1ad80add8f4483d404c7c8f11be, type: 3}
       propertyPath: m_Name
       value: WorldGenManager
