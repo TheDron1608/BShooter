@@ -8,7 +8,7 @@ namespace Game.WorldGen
 {
     public class WorldGenerationManager : MonoBehaviour
     {
-        private List<WorldChunk> _activeWorldChunks = new();
+        public List<WorldChunk> ActiveWorldChunks { get; private set; } = new();
 
         public void InitWorld()
         {
@@ -20,7 +20,7 @@ namespace Game.WorldGen
 
         public void InitPlayer()
         {
-            PoolableObjectSpawner playerSpawner = _activeWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
+            PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
             PoolObject player = playerSpawner?.SpawnObject();
 
             if (player == null) throw new InvalidOperationException("failed spawn player");
@@ -28,7 +28,7 @@ namespace Game.WorldGen
 
         private WorldChunk TrySpawnChunk(Vector2Int chunkPosition, float yPosition)
         {
-            foreach (WorldChunk activeChunk in _activeWorldChunks)
+            foreach (WorldChunk activeChunk in ActiveWorldChunks)
             {
                 if (activeChunk.transform.position.ToChunkPosition() == chunkPosition)
                 {
@@ -38,23 +38,40 @@ namespace Game.WorldGen
 
             WorldChunk chunk = PoolingManager.Instance.InitFreeObject(PoolTypes.Chunk, chunkPosition.FromChunkPosition(), Quaternion.identity, World.Instance.StaticObjects).GetComponent<WorldChunk>();
 
-            _activeWorldChunks.Add(chunk);
+            ActiveWorldChunks.Add(chunk);
 
             return chunk;
         }
 
-        private void RemoveChunk(WorldChunk chunk)
+        public WorldChunk TryCreateAndConnectChunkAt(Vector2Int chunkPosition)
+        {
+            foreach (var activeChunk in ActiveWorldChunks)
+            {
+                Vector2Int activeChunkPosition = activeChunk.transform.position.ToChunkPosition();
+                foreach (var activeChunkConnection in activeChunk.Connections)
+                {
+                    if (activeChunkConnection.ConnectedTo == null && activeChunkPosition + activeChunkConnection.GetDirectionAsChunkPosition() == chunkPosition)
+                    {
+                        //found valid connection
+                        return ExtendConnection(activeChunkConnection);
+                    }
+                }
+            }
+            return null;
+        }
+
+        public void RemoveChunk(WorldChunk chunk)
         {
             if (chunk == null) return;
 
             PoolingManager.Instance.StashObject(chunk.GetComponent<PoolObject>());
 
-            _activeWorldChunks.Remove(chunk);
+            ActiveWorldChunks.Remove(chunk);
         }
 
-        public void ExtendConnection(WorldChunkConnection connection)
+        public WorldChunk ExtendConnection(WorldChunkConnection connection)
         {
-            if (connection == null || connection.ConnectedTo != null) return;
+            if (connection == null || connection.ConnectedTo != null) return null;
 
             WorldChunk newChunk = TrySpawnChunk(connection.Chunk.transform.position.ToChunkPosition() + connection.GetDirectionAsChunkPosition(), connection.Chunk.transform.position.y);
 
@@ -71,10 +88,13 @@ namespace Game.WorldGen
                 newChunk.transform.rotation = newRotation;
 
                 connection.ConnectWith(randomConnection);
+
+                return newChunk;
             }
             else
             {
-                Debug.LogWarning("Failed extend connection: " + connection.name + " with " + newChunk.name);
+                Debug.LogWarning("Failed extend connection: " + connection.name);
+                return null;
             }
         }
 
@@ -83,11 +103,11 @@ namespace Game.WorldGen
             if (chunk == null) return;
 
             //removing unconnected to root chunk chunks
-            for (int i = 0; i < _activeWorldChunks.Count; i++)
+            for (int i = 0; i < ActiveWorldChunks.Count; i++)
             {
-                if (_activeWorldChunks[i] != chunk && !_activeWorldChunks[i].GetIsConnectedTo(chunk))
+                if (ActiveWorldChunks[i] != chunk && !ActiveWorldChunks[i].GetIsConnectedTo(chunk))
                 {
-                    RemoveChunk(_activeWorldChunks[i]);
+                    RemoveChunk(ActiveWorldChunks[i]);
                     i--;
                 }
             }
@@ -102,7 +122,7 @@ namespace Game.WorldGen
 
         public WorldChunk GetChunkByChunkPosition(Vector2Int chunkPosition)
         {
-            foreach (var chunk in _activeWorldChunks)
+            foreach (var chunk in ActiveWorldChunks)
             {
                 if (chunk.transform.position.ToChunkPosition() == chunkPosition)
                 {

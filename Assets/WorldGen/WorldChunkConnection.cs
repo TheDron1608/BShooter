@@ -9,6 +9,8 @@ namespace Game.WorldGen
         public WorldChunkConnection ConnectedTo { get; private set; }
         public WorldChunk Chunk { get; private set; }
 
+        private MeshRenderer _isVisibleChecker;
+
         public Vector2Int GetDirectionAsChunkPosition()
         {
             switch (math.round(transform.rotation.eulerAngles.y))
@@ -49,9 +51,15 @@ namespace Game.WorldGen
             }
         }
 
+        public bool GetIsVisibleOnCamera()
+        {
+            return _isVisibleChecker.isVisible;
+        }
+
         private void Awake()
         {
             Chunk = transform.parent.GetComponent<WorldChunk>() ?? throw new UnityException("WorldChunk component not found at parent gameobject");
+            _isVisibleChecker = transform.GetComponentInChildren<MeshRenderer>() ?? throw new UnityException("MeshRenderer component not found at child gameobjects");
         }
 
         public void ConnectWith(WorldChunkConnection with)

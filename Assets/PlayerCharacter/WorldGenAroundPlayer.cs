@@ -1,21 +1,63 @@
-﻿using Global;
+﻿using Game.WorldGen;
+using Global;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.PlayerCharacter
 {
     public class WorldGenAroundPlayer : MonoBehaviour
     {
-        private Vector2Int _currentChunkPosition = new(99999,99999);
+        const float MIN_DISTANCE_TO_FORGET_CHUNK = 0.5f;
 
         private void FixedUpdate()
         {
-            Vector2Int newChunkPosition = transform.position.ToChunkPosition();
+            WorldChunk currentChunk =
+                World.Instance.WorldGen.GetChunkByChunkPosition(transform.position.ToChunkPosition()) ??
+                World.Instance.WorldGen.TryCreateAndConnectChunkAt(transform.position.ToChunkPosition());
 
-            if (_currentChunkPosition != newChunkPosition)
+            if (currentChunk == null)
             {
-                World.Instance.WorldGen.ExtendAllChunkConnections(World.Instance.WorldGen.GetChunkByChunkPosition(newChunkPosition));
-                _currentChunkPosition = newChunkPosition;
+                Debug.LogWarning("player is outside all chunks, failed create and connect new chunk on player position");
+                return;
             }
+
+            List<WorldChunk> keepChunks = new() { currentChunk };
+            foreach (var currentChunkConnection in currentChunk.Connections)
+            {
+                if (RememberConnectionCondition(currentChunkConnection))
+                {
+                    if (currentChunkConnection.ConnectedTo != null)
+                    {
+                        keepChunks.Add(currentChunkConnection.ConnectedTo.Chunk);
+                    }
+                    else
+                    {
+                        WorldChunk newChunk = World.Instance.WorldGen.ExtendConnection(currentChunkConnection);
+                        if (newChunk != null)
+                        {
+                            keepChunks.Add(newChunk);
+                        }
+                        else
+                        {
+                            Debug.LogWarning("failed extend connection");
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < World.Instance.WorldGen.ActiveWorldChunks.Count; i++)
+            {
+                if (!keepChunks.Contains(World.Instance.WorldGen.ActiveWorldChunks[i]))
+                {
+                    World.Instance.WorldGen.RemoveChunk(World.Instance.WorldGen.ActiveWorldChunks[i]);
+                    i--;
+                }
+            }
+        }
+
+        private bool RememberConnectionCondition(WorldChunkConnection connection)
+        {
+            return connection.GetIsVisibleOnCamera() || Vector2.Distance(connection.transform.position, transform.position) < MIN_DISTANCE_TO_FORGET_CHUNK;
         }
     }
 }
