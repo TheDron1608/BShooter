@@ -2,7 +2,6 @@
 using Global;
 using System;
 using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Game.WorldGen
@@ -10,23 +9,10 @@ namespace Game.WorldGen
     public class WorldGenerationManager : MonoBehaviour
     {
         private List<WorldChunk> _activeWorldChunks = new();
-        public WorldChunk CurrentRootChunk { get; private set; }
 
-        public void InitWorld(int iterations = 1)
+        public void InitWorld()
         {
-            CurrentRootChunk = TrySpawnChunk(Vector2Int.zero, 0f);
-            if (CurrentRootChunk != null)
-            {
-                for (int i = 0; i < iterations; i++)
-                {
-                    int oldChunksCount = _activeWorldChunks.Count;
-                    for (int j = 0; j < oldChunksCount; j++)
-                    {
-                        ExtendChunk(_activeWorldChunks[j]);
-                    }
-                }
-            }
-            else
+            if (TrySpawnChunk(Vector2Int.zero, 0f) == null)
             {
                 throw new InvalidOperationException("failed generate start chunk");
             }
@@ -34,7 +20,7 @@ namespace Game.WorldGen
 
         public void InitPlayer()
         {
-            PoolableObjectSpawner playerSpawner = CurrentRootChunk?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
+            PoolableObjectSpawner playerSpawner = _activeWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
             PoolObject player = playerSpawner?.SpawnObject();
 
             if (player == null) throw new InvalidOperationException("failed spawn player");
@@ -66,11 +52,35 @@ namespace Game.WorldGen
             _activeWorldChunks.Remove(chunk);
         }
 
-        public void ExtendChunk(WorldChunk chunk)
+        public void ExtendConnection(WorldChunkConnection connection)
+        {
+            if (connection == null || connection.ConnectedTo != null) return;
+
+            WorldChunk newChunk = TrySpawnChunk(connection.Chunk.transform.position.ToChunkPosition() + connection.GetDirectionAsChunkPosition(), connection.Chunk.transform.position.y);
+
+            if (newChunk != null)
+            {
+                WorldChunkConnection randomConnection = newChunk.Connections.PickRandomItem();
+
+                Vector3 newPosition = newChunk.transform.position;
+                newPosition.y = connection.transform.position.y - randomConnection.transform.localPosition.y;
+                newChunk.transform.position = newPosition;
+
+                Quaternion newRotation = new();
+                newRotation.eulerAngles = new(0f, 180f - randomConnection.transform.eulerAngles.y + connection.transform.eulerAngles.y, 0f);
+                newChunk.transform.rotation = newRotation;
+
+                connection.ConnectWith(randomConnection);
+            }
+            else
+            {
+                Debug.LogWarning("Failed extend connection: " + connection.name + " with " + newChunk.name);
+            }
+        }
+
+        public void ExtendAllChunkConnections(WorldChunk chunk)
         {
             if (chunk == null) return;
-
-            CurrentRootChunk = chunk;
 
             //removing unconnected to root chunk chunks
             for (int i = 0; i < _activeWorldChunks.Count; i++)
@@ -86,28 +96,7 @@ namespace Game.WorldGen
             Vector3 chunkEulerAngle = chunk.transform.eulerAngles;
             foreach (WorldChunkConnection connection in chunk.Connections)
             {
-                if (connection.ConnectedTo != null) continue;
-
-                WorldChunk newChunk = TrySpawnChunk(chunk.transform.position.ToChunkPosition() + connection.GetDirectionAsChunkPosition(), chunk.transform.position.y);
-
-                if (newChunk != null)
-                {
-                    WorldChunkConnection randomConnection = newChunk.Connections.PickRandomItem();
-
-                    Vector3 newPosition = newChunk.transform.position;
-                    newPosition.y = connection.transform.position.y - randomConnection.transform.localPosition.y;
-                    newChunk.transform.position = newPosition;
-
-                    Quaternion newRotation = new();
-                    newRotation.eulerAngles = new(0f, 180f - randomConnection.transform.eulerAngles.y + connection.transform.eulerAngles.y, 0f);
-                    newChunk.transform.rotation = newRotation;
-
-                    connection.ConnectWith(randomConnection);
-                }
-                else
-                {
-                    Debug.LogWarning("Failed connect chunks: " + chunk.name + " with " + newChunk.name);
-                }
+                ExtendConnection(connection);
             }
         }
 

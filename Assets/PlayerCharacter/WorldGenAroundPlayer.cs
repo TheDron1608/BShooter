@@ -1,17 +1,11 @@
 ﻿using Global;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Game.PlayerCharacter
 {
     public class WorldGenAroundPlayer : MonoBehaviour
     {
-        private Vector2Int _currentChunkPosition;
-
-        private void Awake()
-        {
-            _currentChunkPosition = transform.position.ToChunkPosition();
-        }
+        private Vector2Int _currentChunkPosition = new(99999,99999);
 
         private void FixedUpdate()
         {
@@ -19,7 +13,7 @@ namespace Game.PlayerCharacter
 
             if (_currentChunkPosition != newChunkPosition)
             {
-                World.Instance.WorldGen.ExtendChunk(World.Instance.WorldGen.GetChunkByChunkPosition(newChunkPosition));
+                World.Instance.WorldGen.ExtendAllChunkConnections(World.Instance.WorldGen.GetChunkByChunkPosition(newChunkPosition));
                 _currentChunkPosition = newChunkPosition;
             }
         }
