@@ -7,7 +7,7 @@ namespace Game.PlayerCharacter
 {
     public class WorldGenAroundPlayer : MonoBehaviour
     {
-        const float MIN_DISTANCE_TO_FORGET_CHUNK = 0.5f;
+        const float MIN_DISTANCE_TO_FORGET_CHUNK = 2.5f;
 
         private void FixedUpdate()
         {
@@ -59,7 +59,7 @@ namespace Game.PlayerCharacter
         {
             return 
                 (connection.Chunk == playerChunk || connection.ConnectedTo?.Chunk == playerChunk) &&
-                (connection.GetIsVisibleOnCamera() || Vector2.Distance(connection.transform.position, transform.position) < MIN_DISTANCE_TO_FORGET_CHUNK);
+                (connection.GetIsVisibleOnCamera() || Vector3.Distance(connection.transform.position, transform.position) < MIN_DISTANCE_TO_FORGET_CHUNK);
         }
     }
 }
