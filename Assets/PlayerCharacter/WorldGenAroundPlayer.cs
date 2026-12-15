@@ -11,20 +11,20 @@ namespace Game.PlayerCharacter
 
         private void FixedUpdate()
         {
-            WorldChunk currentChunk =
+            WorldChunk playerChunk =
                 World.Instance.WorldGen.GetChunkByChunkPosition(transform.position.ToChunkPosition()) ??
                 World.Instance.WorldGen.TryCreateAndConnectChunkAt(transform.position.ToChunkPosition());
 
-            if (currentChunk == null)
+            if (playerChunk == null)
             {
                 Debug.LogWarning("player is outside all chunks, failed create and connect new chunk on player position");
                 return;
             }
 
-            List<WorldChunk> keepChunks = new() { currentChunk };
-            foreach (var currentChunkConnection in currentChunk.Connections)
+            List<WorldChunk> keepChunks = new() { playerChunk };
+            foreach (var currentChunkConnection in playerChunk.Connections)
             {
-                if (RememberConnectionCondition(currentChunkConnection))
+                if (RememberConnectionCondition(currentChunkConnection, playerChunk))
                 {
                     if (currentChunkConnection.ConnectedTo != null)
                     {
@@ -55,9 +55,11 @@ namespace Game.PlayerCharacter
             }
         }
 
-        private bool RememberConnectionCondition(WorldChunkConnection connection)
+        private bool RememberConnectionCondition(WorldChunkConnection connection, WorldChunk playerChunk)
         {
-            return connection.GetIsVisibleOnCamera() || Vector2.Distance(connection.transform.position, transform.position) < MIN_DISTANCE_TO_FORGET_CHUNK;
+            return 
+                (connection.Chunk == playerChunk || connection.ConnectedTo?.Chunk == playerChunk) &&
+                (connection.GetIsVisibleOnCamera() || Vector2.Distance(connection.transform.position, transform.position) < MIN_DISTANCE_TO_FORGET_CHUNK);
         }
     }
 }
