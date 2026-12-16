@@ -24,7 +24,7 @@ namespace Game.Render
             Material[] newMaterials = new Material[_materials.Count];
             for (int i = 0; i < _materials.Count; i++)
             {
-                newMaterials[i] = world.WorldRender.CurrentMaterialSet.GetMaterialByType(_materials[i]);
+                newMaterials[i] = world.WorldRender.GetMaterialSet().GetMaterialByType(_materials[i]);
             }
 
             _meshRenderer.sharedMaterials = newMaterials;

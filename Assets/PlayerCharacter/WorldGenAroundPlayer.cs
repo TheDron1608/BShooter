@@ -67,7 +67,6 @@ namespace Game.PlayerCharacter
                     _worldGen.RemoveChunk(_worldGen.ActiveWorldChunks[i]);
                     i--;
                 }
-                Debug.Log(_worldGen);
             }
         }
 

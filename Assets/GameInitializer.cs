@@ -10,6 +10,7 @@ namespace Game
         private void Awake()
         {
             World startWorld = WorldsManager.Instance.InitWorld();
+            startWorld.WorldRender.InitRandomMaterialSet();
             startWorld.WorldGen.InitWorld();
 
             WorldsManager.Instance.SetMainWorld(startWorld);

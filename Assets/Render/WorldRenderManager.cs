@@ -1,5 +1,5 @@
 ﻿using Game.Worlds;
-using System.Collections.Generic;
+using Global;
 using UnityEngine;
 
 namespace Game.Render
@@ -9,10 +9,6 @@ namespace Game.Render
     {
         const string MAIN_RENDER_LAYER_NAME = "MainWorldRenderLayer";
 
-        [SerializeField] private World _world;
-
-        public uint MainRenderingMask { get; private set; }
-
         public enum MaterialTypes
         {
             Wall,
@@ -21,12 +17,24 @@ namespace Game.Render
             Light
         }
 
+        [SerializeField] private World _world;
+
+        public uint MainRenderingMask { get; private set; }
+        public MaterialSet _currentMaterialSet { get; private set; } = null;
+
+        public MaterialSet GetMaterialSet()
+        {
+            return _currentMaterialSet ?? GlobalRenderManager.Instance.DefaultMaterialSet;
+        }
+        public void InitRandomMaterialSet()
+        {
+            _currentMaterialSet = GlobalRenderManager.Instance.MaterialSets.PickRandomItem();
+        }
+
         private void Awake()
         {
             MainRenderingMask = RenderingLayerMask.GetMask(MAIN_RENDER_LAYER_NAME + _world.Index);
         }
 
-        [field: SerializeField] internal MaterialSet CurrentMaterialSet { get; set; }
-        [field: SerializeField] internal List<MaterialSet> MaterialSets { get; private set; }
     }
 }

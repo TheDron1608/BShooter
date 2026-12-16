@@ -1,6 +1,8 @@
 ﻿using Game.PlayerCharacter;
 using Game.Pooling;
 using Game.Worlds;
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Render
@@ -9,6 +11,9 @@ namespace Game.Render
     public class GlobalRenderManager : MonoBehaviour
     {
         public static GlobalRenderManager Instance;
+
+        [field: SerializeField] public MaterialSet DefaultMaterialSet { get; private set; }
+        [field: SerializeField] public List<MaterialSet> MaterialSets { get; private set; } = new();
 
         private void Awake()
         {
@@ -21,6 +26,7 @@ namespace Game.Render
             World unusedWorld = WorldsManager.Instance.GetUnusedWorld();
 
             unusedWorld.WorldGen.ResetWorld();
+            unusedWorld.WorldRender.InitRandomMaterialSet();
             unusedWorld.WorldGen.InitWorld();
             unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
 

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db224bc901a7c34fa6b8ba2c9e512bf, type: 3}
+  m_Name: House3
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Render.MaterialSet
+  <Materials>k__BackingField:
+  - key: 0
+    value: {fileID: 2100000, guid: ec10cc7de96f31b408bf75e3cf8e9825, type: 2}
+  - key: 1
+    value: {fileID: 2100000, guid: 7e00eff1c7b013642899cb5baa4f5f50, type: 2}
+  - key: 2
+    value: {fileID: 2100000, guid: 4a18cfef546e5094ebf8a2054ea160b2, type: 2}
+  - key: 3
+    value: {fileID: 2100000, guid: e87d7cbc080926e4993a3618b589cc6d, type: 2}
+  DefaultMaterial: {fileID: 2100000, guid: f70d15cc0ef16334cab7d559d0405732, type: 2}
