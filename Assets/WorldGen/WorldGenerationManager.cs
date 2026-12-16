@@ -1,5 +1,6 @@
 ﻿using Game.Pooling;
 using Game.Worlds;
+using Game.PlayerCharacter;
 using Global;
 using System;
 using System.Collections.Generic;
@@ -38,16 +39,16 @@ namespace Game.WorldGen
             }
         }
 
-        public PoolObject InitPlayer()
+        public PlayerCharacterController InitPlayer()
         {
             PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
-            PoolObject player = playerSpawner?.SpawnObject();
+            PlayerCharacterController player = playerSpawner?.SpawnObject()?.GetComponent<PlayerCharacterController>();
 
             if (player == null) throw new InvalidOperationException("failed spawn player");
             return player;
         }
 
-        public PoolObject InitExistingPlayer(PoolObject player)
+        public PlayerCharacterController InitExistingPlayer(PlayerCharacterController player)
         {
             if (player == null) throw new ArgumentNullException("player arg is null");
 
@@ -57,7 +58,7 @@ namespace Game.WorldGen
             PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
             if (playerSpawner == null) throw new InvalidOperationException("not found any valid player spawners at chunk: " + randomChunk.name);
 
-            PoolObject newWorldplayer = playerSpawner.SpawnExistingObject(player, true, false);
+            PlayerCharacterController newWorldplayer = playerSpawner.SpawnExistingObject(player.GetComponent<PoolObject>(), true, false)?.GetComponent<PlayerCharacterController>();
             if (newWorldplayer == null) throw new InvalidOperationException("failed spawn player");
             return newWorldplayer;
         }

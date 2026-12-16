@@ -1,4 +1,4 @@
-﻿using Game.Pooling;
+﻿using Game.Render;
 using Game.Worlds;
 using System;
 using UnityEngine;
@@ -10,7 +10,7 @@ namespace Game.PlayerCharacter
     {
         public static PlayersManager Instance;
 
-        public PoolObject MainPlayerCharacter { get; private set; }
+        public PlayerCharacterController MainPlayerCharacter { get; private set; }
 
         private void Awake()
         {
@@ -20,9 +20,11 @@ namespace Game.PlayerCharacter
 
         public void InitMainPlayer(World world)
         {
-            if (MainPlayerCharacter != null) throw new InvalidOperationException("failed initialize main player");
+            if (MainPlayerCharacter != null) throw new InvalidOperationException("main player character already exists");
 
-            MainPlayerCharacter = world.WorldGen.InitPlayer();
+            MainPlayerCharacter = world.WorldGen.InitPlayer() ?? throw new InvalidOperationException("failed initialize main player");
+
+            GlobalRenderManager.Instance.MainCamera = MainPlayerCharacter.Camera;
         }
 
         private void OnDestroy()

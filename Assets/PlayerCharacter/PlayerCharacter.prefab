@@ -159,6 +159,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 537870259831638940}
+  - component: {fileID: 1623731088988126026}
   - component: {fileID: 6284405121850171690}
   - component: {fileID: 6721659554494295879}
   - component: {fileID: 1915745097201666601}
@@ -186,6 +187,19 @@ Transform:
   - {fileID: 6394980785506253759}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1623731088988126026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8587222510722778299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672be9db4dd2a7d4abbf3ace80e25e49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.PlayerCharacter.PlayerCharacterController
+  <Camera>k__BackingField: {fileID: 1482072766641048586}
 --- !u!143 &6284405121850171690
 CharacterController:
   m_ObjectHideFlags: 0

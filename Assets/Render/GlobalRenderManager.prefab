@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7af36f024c43d64f99c950abbf7f756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Render.GlobalRenderManager
+  <DefaultMaterialSet>k__BackingField: {fileID: 11400000, guid: 93af8a49d665e964fb0980f78d5086ed, type: 2}
   <MaterialSets>k__BackingField:
   - {fileID: 11400000, guid: 42fb4f113f58bed408576cbe37c2406f, type: 2}
   - {fileID: 11400000, guid: a320d433181379b46afb8a6f18363b3a, type: 2}
@@ -55,3 +56,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 39fcaee94e163f3468d12609ec991d71, type: 2}
   - {fileID: 11400000, guid: 2ba817a5c82c3ca4ab489ed309dec8d1, type: 2}
   - {fileID: 11400000, guid: 43ba8b7a315c2124d9cf651a1b32b3e6, type: 2}
+  _mainRenderTexture: {fileID: 8400000, guid: cc1ff37ea6bc860479540944ee8d49ac, type: 2}

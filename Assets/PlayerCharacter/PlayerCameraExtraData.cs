@@ -1,7 +1,6 @@
 ﻿using Game.Pooling;
 using Game.Worlds;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 namespace Assets.PlayerCharacter
 {
@@ -22,7 +21,7 @@ namespace Assets.PlayerCharacter
 
         public void OnPoolObjectStashed()
         {
-            
+
         }
     }
 }
