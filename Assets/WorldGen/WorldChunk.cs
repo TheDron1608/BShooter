@@ -12,7 +12,7 @@ namespace Game.WorldGen
         [field: SerializeField] public List<WorldChunkConnection> Connections { get; private set; } = new();
         [field: SerializeField] public List<PoolableObjectSpawner> SpawnPositions { get; private set; } = new();
 
-        private List<GameObject> _spawnedObjects = new();
+        [SerializeField] private MultiMeshHandler _visual;
 
         public List<WorldChunkConnection> GetFreeConnections()
         {
@@ -48,15 +48,32 @@ namespace Game.WorldGen
             }
         }
 
+        public void SetSolarisAffected(bool value, Camera viewer = null)
+        {
+            _visual.SetSolarisAffected(value, viewer);
+            foreach (var spawner in SpawnPositions)
+            {
+                if (spawner.SpawnedStaticObject != null)
+                {
+                    foreach (var multiMeshHandler in spawner.SpawnedStaticObject.GetComponentsInChildren<MultiMeshHandler>())
+                    {
+                        multiMeshHandler.SetSolarisAffected(value);
+                    }
+                }
+            }
+        }
+
 
 #if UNITY_EDITOR
         const string VISUAL_GO_NAME = "Visual";
+        const string LOW_POLY_VISUAL_GO_NAME = "SolarisVisual";
         const string WALL_COLLISION_GO_NAME = "WallCollider";
         const string FLOOR_COLLISION_GO_NAME = "FloorCollider";
 
         [Header("Editor only")]
         [SerializeField] private GameObject _autoConvertModel;
         [SerializeField] private MeshFilter _visualMesh;
+        [SerializeField] private MeshFilter _solarisVisualMesh;
         [SerializeField] private MeshCollider _floorCollider;
         [SerializeField] private MeshCollider _wallCollider;
         private void OnValidate()
@@ -64,11 +81,14 @@ namespace Game.WorldGen
             if (_autoConvertModel != null)
             {
                 _visualMesh.sharedMesh = _autoConvertModel.transform.Find(VISUAL_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
+                _solarisVisualMesh.sharedMesh = _autoConvertModel.transform.Find(LOW_POLY_VISUAL_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
                 _floorCollider.sharedMesh = _autoConvertModel.transform.Find(FLOOR_COLLISION_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
                 _wallCollider.sharedMesh = _autoConvertModel.transform.Find(WALL_COLLISION_GO_NAME).GetComponent<MeshFilter>().sharedMesh;
 
                 _visualMesh.GetComponent<MeshRenderExtraData>().Editor_UpdateDataFromOriginalModel(_autoConvertModel.transform.Find(VISUAL_GO_NAME).GetComponent<MeshRenderer>());
                 EditorUtility.SetDirty(gameObject);
+                EditorUtility.SetDirty(_visualMesh.gameObject);
+                EditorUtility.SetDirty(_solarisVisualMesh.gameObject);
 
                 Debug.Log("updated auto mesh for: " + gameObject.name);
             }

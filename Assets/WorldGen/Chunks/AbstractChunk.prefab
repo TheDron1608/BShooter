@@ -734,8 +734,10 @@ MonoBehaviour:
   - {fileID: 4963660649200594987}
   - {fileID: 6387547435642297977}
   <SpawnPositions>k__BackingField: []
+  _visual: {fileID: 5364321555766287540}
   _autoConvertModel: {fileID: 0}
-  _visualMesh: {fileID: 3621309940178598315}
+  _visualMesh: {fileID: 7728809381196802964}
+  _solarisVisualMesh: {fileID: 8242236181272285440}
   _floorCollider: {fileID: 1490343098949065215}
   _wallCollider: {fileID: 4749285957717425341}
 --- !u!114 &4797321748341825799
@@ -825,13 +827,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
---- !u!33 &3621309940178598315 stripped
-MeshFilter:
-  m_CorrespondingSourceObject: {fileID: 2501359098978641528, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
-  m_PrefabInstance: {fileID: 1222699730438430675}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3694117407328685236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2572614047641260903, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+  m_PrefabInstance: {fileID: 1222699730438430675}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5364321555766287540 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6522902096588833639, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+  m_PrefabInstance: {fileID: 1222699730438430675}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e43b160c83bee5c48b7795873df84776, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Render.MultiMeshHandler
+--- !u!33 &7728809381196802964 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 8914270472704537671, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+  m_PrefabInstance: {fileID: 1222699730438430675}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &8242236181272285440 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 7103769589965967059, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
   m_PrefabInstance: {fileID: 1222699730438430675}
   m_PrefabAsset: {fileID: 0}

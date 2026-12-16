@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fddb9f22752cf74fa6e7c1d662509b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Render.MaterialManager
+  _catacombsOfSolarisEffectMaterial: {fileID: 2100000, guid: 0f33886b48574224c87293fa560af9c5, type: 2}
   _originalMeshMaterials:
   - {fileID: 2100000, guid: ec10cc7de96f31b408bf75e3cf8e9825, type: 2}
   - {fileID: 2100000, guid: e48c8903a72454f49a875d6dba63058e, type: 2}

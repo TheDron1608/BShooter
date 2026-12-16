@@ -6,20 +6,23 @@ namespace Game.Render
     [DefaultExecutionOrder(ExecutionOrders.MATERIAL_MANAGER_INITIALIZATION_ORDER)]
     public class MaterialManager : MonoBehaviour
     {
-        const string MAIN_TEXTURE_PROP_NAME = "_MainTex";
-
         public static MaterialManager Instance;
 
+        [SerializeField] private Material _catacombsOfSolarisEffectMaterial;
         [SerializeField] private List<Material> _originalMeshMaterials = new();
 
         private Dictionary<Material, Material> _origianlAndRuntimeMeshMaterials = new();
-        private List<Texture> _meshMaterialDefaultTextures = new();
 
-        private int _mainTexturePropId;
+        private int _baseMapPropId;
 
         public Material GetRuntimeMaterialFromOrigianl(Material origianl)
         {
             return _origianlAndRuntimeMeshMaterials[origianl];
+        }
+
+        public void SetSolarisMaterialRenderTexture(RenderTexture texture)
+        {
+            _catacombsOfSolarisEffectMaterial.SetTexture(_baseMapPropId, texture);
         }
 
         private void Awake()
@@ -27,12 +30,11 @@ namespace Game.Render
             if (Instance != null) throw new UnityException("MaterialManager instance already exists");
             Instance = this;
 
-            _mainTexturePropId = Shader.PropertyToID(MAIN_TEXTURE_PROP_NAME);
+            _baseMapPropId = Shader.PropertyToID("_BaseMap");
 
             foreach (Material meshMat in _originalMeshMaterials)
             {
                 _origianlAndRuntimeMeshMaterials[meshMat] = new(meshMat);
-                _meshMaterialDefaultTextures.Add(meshMat.GetTexture(_mainTexturePropId));
             }
         }
 

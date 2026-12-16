@@ -31,6 +31,14 @@ namespace Game.Render
             _currentMaterialSet = GlobalRenderManager.Instance.MaterialSets.PickRandomItem();
         }
 
+        public void SolarisAffectAllObjets(bool value, Camera viewer = null)
+        {
+            foreach (var chunk in _world.WorldGen.ActiveWorldChunks)
+            {
+                chunk.SetSolarisAffected(value, viewer);
+            }
+        }
+
         private void Awake()
         {
             MainRenderingMask = RenderingLayerMask.GetMask(MAIN_RENDER_LAYER_NAME + _world.Index);

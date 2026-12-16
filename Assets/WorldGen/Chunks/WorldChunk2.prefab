@@ -591,6 +591,22 @@ PrefabInstance:
       propertyPath: '_materials.Array.data[2]'
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5838647994010131225, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: _materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838647994010131225, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: '_materials.Array.data[0]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838647994010131225, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: '_materials.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7728809381196802964, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8548871378000606047, guid: 8fca58b1b6e0b6f4c9e29f10ebefe91d, type: 3}
     - target: {fileID: 8017960788358230833, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: _autoConvertModel
       value: 
@@ -639,6 +655,10 @@ PrefabInstance:
       propertyPath: '<SpawnPositions>k__BackingField.Array.data[8]'
       value: 
       objectReference: {fileID: 6875897143646428907}
+    - target: {fileID: 8242236181272285440, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -5873561281244289098, guid: 8fca58b1b6e0b6f4c9e29f10ebefe91d, type: 3}
     - target: {fileID: 9019678272944075108, guid: 0afbfcc58fd76e645b333e8895c7de65, type: 3}
       propertyPath: m_Name
       value: WorldChunk2

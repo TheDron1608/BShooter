@@ -31,14 +31,6 @@ namespace Game.Render
             }
         }
 
-        public bool EnableLight
-        {
-            set
-            {
-                _mainCameraExtraURPData.renderShadows = value;
-            }
-        }
-
         private void Awake()
         {
             if (Instance != null) throw new UnityException("GlobalRenderManager instance already exitsts");
@@ -51,14 +43,12 @@ namespace Game.Render
         {
             World unusedWorld = WorldsManager.Instance.GetUnusedWorld();
             RenderTexture mainRenderTextureClone = CloneRenderTexture(MainRenderTexture);
-
-            //MaterialManager.Instance.OverrideMeshTextures = mainRenderTextureClone;
-
-            EnableLight = false;
+            MaterialManager.Instance.SetSolarisMaterialRenderTexture(mainRenderTextureClone);
 
             unusedWorld.WorldGen.ResetWorld();
             unusedWorld.WorldRender.InitRandomMaterialSet();
             unusedWorld.WorldGen.InitWorld();
+            unusedWorld.WorldRender.SolarisAffectAllObjets(true, PlayersManager.Instance.MainPlayerCharacter.Camera);
             unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
 
             WorldsManager.Instance.SetMainWorld(unusedWorld);
