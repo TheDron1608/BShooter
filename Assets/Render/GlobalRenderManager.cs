@@ -2,6 +2,7 @@
 using Game.Worlds;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Render
 {
@@ -16,8 +17,8 @@ namespace Game.Render
         [field: SerializeField] public List<MaterialSet> MaterialSets { get; private set; } = new();
 
         public RenderTexture MainRenderTexture { get; private set; }
-
-        private Camera _mainCamera = null;
+        private Camera _mainCamera;
+        private UniversalAdditionalCameraData _mainCameraExtraURPData;
 
         public Camera MainCamera
         {
@@ -26,6 +27,15 @@ namespace Game.Render
             {
                 _mainCamera = value;
                 _mainCamera.targetTexture = MainRenderTexture;
+                _mainCameraExtraURPData = _mainCamera.GetComponent<UniversalAdditionalCameraData>();
+            }
+        }
+
+        public bool EnableLight
+        {
+            set
+            {
+                _mainCameraExtraURPData.renderShadows = value;
             }
         }
 
@@ -40,6 +50,11 @@ namespace Game.Render
         public void ProcessCatacombsOfSolatisEffect()
         {
             World unusedWorld = WorldsManager.Instance.GetUnusedWorld();
+            RenderTexture mainRenderTextureClone = CloneRenderTexture(MainRenderTexture);
+
+            //MaterialManager.Instance.OverrideMeshTextures = mainRenderTextureClone;
+
+            EnableLight = false;
 
             unusedWorld.WorldGen.ResetWorld();
             unusedWorld.WorldRender.InitRandomMaterialSet();
@@ -47,6 +62,14 @@ namespace Game.Render
             unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
 
             WorldsManager.Instance.SetMainWorld(unusedWorld);
+        }
+
+        private RenderTexture CloneRenderTexture(RenderTexture original)
+        {
+            RenderTexture clone = new(original);
+            clone.Create();
+            Graphics.Blit(original, clone);
+            return clone;
         }
 
         private void OnDestroy()

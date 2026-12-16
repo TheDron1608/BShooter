@@ -11,7 +11,7 @@ namespace Game.Render
 
         public Material GetMaterialByType(WorldRenderManager.MaterialTypes type)
         {
-            return Materials.GetValueOrDefault(type, DefaultMaterial);
+            return MaterialManager.Instance.GetRuntimeMaterialFromOrigianl(Materials.GetValueOrDefault(type, DefaultMaterial));
         }
     }
 }

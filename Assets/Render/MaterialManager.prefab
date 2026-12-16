@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9113573561170463683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1500302618249175029}
+  - component: {fileID: 2974314104004130876}
+  m_Layer: 0
+  m_Name: MaterialManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1500302618249175029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9113573561170463683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2974314104004130876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9113573561170463683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fddb9f22752cf74fa6e7c1d662509b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Render.MaterialManager
+  _originalMeshMaterials:
+  - {fileID: 2100000, guid: ec10cc7de96f31b408bf75e3cf8e9825, type: 2}
+  - {fileID: 2100000, guid: e48c8903a72454f49a875d6dba63058e, type: 2}
+  - {fileID: 2100000, guid: f70d15cc0ef16334cab7d559d0405732, type: 2}
+  - {fileID: 2100000, guid: 515498f6c44e5114a82040e0599fc5d8, type: 2}
+  - {fileID: 2100000, guid: e87d7cbc080926e4993a3618b589cc6d, type: 2}
+  - {fileID: 2100000, guid: 7e00eff1c7b013642899cb5baa4f5f50, type: 2}
+  - {fileID: 2100000, guid: 5726cdaefa835fd4fa4cc7dc1127a039, type: 2}
+  - {fileID: 2100000, guid: 028bcabb164b0bb48870e328d0ff48b3, type: 2}
+  - {fileID: 2100000, guid: 4a18cfef546e5094ebf8a2054ea160b2, type: 2}

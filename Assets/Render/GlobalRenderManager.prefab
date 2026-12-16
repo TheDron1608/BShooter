@@ -56,4 +56,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 39fcaee94e163f3468d12609ec991d71, type: 2}
   - {fileID: 11400000, guid: 2ba817a5c82c3ca4ab489ed309dec8d1, type: 2}
   - {fileID: 11400000, guid: 43ba8b7a315c2124d9cf651a1b32b3e6, type: 2}
-  _mainRenderTexture: {fileID: 8400000, guid: cc1ff37ea6bc860479540944ee8d49ac, type: 2}
