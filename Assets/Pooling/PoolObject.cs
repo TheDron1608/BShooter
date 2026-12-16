@@ -1,4 +1,5 @@
-﻿using Game.Worlds;
+﻿using Game.WorldGen;
+using Game.Worlds;
 using Global;
 using UnityEngine;
 using UnityEngine.LightTransport;
@@ -9,6 +10,7 @@ namespace Game.Pooling
     {
         public PoolTypes Type;
         public bool IsMovableObject = false;
+        public PoolableObjectSpawner Spawner { get; private set; }
 
         public void RemoveFromWorld()
         {
@@ -16,9 +18,11 @@ namespace Game.Pooling
             {
                 poolInitializable.OnPoolObjectStashed();
             }
+
+            Spawner = null;
         }
 
-        public void SetWorld(World world)
+        public void SetWorld(World world, PoolableObjectSpawner spawner)
         {
             transform.SetTagForAllChildren(world.Layer);
 
@@ -26,6 +30,8 @@ namespace Game.Pooling
             {
                 poolInitializable.OnPoolObjectInitialized(world);
             }
+
+            Spawner = spawner;
         }
     }
 }

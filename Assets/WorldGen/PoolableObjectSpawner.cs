@@ -43,16 +43,18 @@ namespace Game.WorldGen
             return SpawnedObject;
         }
 
-        public PoolObject SpawnExistingObject(PoolObject spawnObject)
+        public PoolObject SpawnExistingObject(PoolObject spawnObject, bool overridePosition = true, bool overideRotation = true)
         {
             if (SpawnedObject != null) return null;
 
+            spawnObject.Spawner?.ForgetAboutObject();
             spawnObject.RemoveFromWorld();
-            spawnObject.transform.position = transform.position;
-            spawnObject.transform.rotation = transform.rotation;
+
+            if (overridePosition) spawnObject.transform.position = transform.position;
+            if (overideRotation) spawnObject.transform.rotation = transform.rotation;
             spawnObject.transform.parent = spawnObject.IsMovableObject ? _world.DynamicObjects : transform;
 
-            spawnObject.SetWorld(_world);
+            spawnObject.SetWorld(_world, this);
 
             SpawnedObject = spawnObject;
             return spawnObject;
@@ -61,6 +63,11 @@ namespace Game.WorldGen
         public void RemoveObject()
         {
             PoolingManager.Instance.StashObject(SpawnedObject);
+            SpawnedObject = null;
+        }
+
+        public void ForgetAboutObject()
+        {
             SpawnedObject = null;
         }
     }

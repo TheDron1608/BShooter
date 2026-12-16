@@ -52,7 +52,7 @@ namespace Game.WorldGen
             if (player == null) throw new ArgumentNullException("player arg is null");
 
             PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
-            PoolObject newWorldplayer = playerSpawner?.SpawnExistingObject(player);
+            PoolObject newWorldplayer = playerSpawner?.SpawnExistingObject(player, true, false);
 
             if (player == null) throw new InvalidOperationException("failed spawn player");
             return player;
