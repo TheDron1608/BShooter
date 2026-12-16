@@ -48,8 +48,8 @@ namespace Game.Render
             unusedWorld.WorldGen.ResetWorld();
             unusedWorld.WorldRender.InitRandomMaterialSet();
             unusedWorld.WorldGen.InitWorld();
-            unusedWorld.WorldRender.SolarisAffectAllObjets(true, PlayersManager.Instance.MainPlayerCharacter.Camera);
             unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
+            unusedWorld.WorldRender.SolarisAffectAllObjets(true, PlayersManager.Instance.MainPlayerCharacter.Camera);
 
             WorldsManager.Instance.SetMainWorld(unusedWorld);
         }

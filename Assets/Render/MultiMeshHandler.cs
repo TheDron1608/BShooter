@@ -24,22 +24,19 @@ namespace Game.Render
             }
         }
 
-        public static void ProjectFromView(Mesh mesh, Camera camera, Transform meshTransform)
+        private void ProjectFromView(Mesh mesh, Camera camera, Transform meshTransform)
         {
             Vector3[] vertices = mesh.vertices;
             Vector2[] uvs = new Vector2[vertices.Length];
 
             for (int i = 0; i < vertices.Length; i++)
             {
-                // Local Space -> World Space
                 Vector3 worldPosition =
                     meshTransform.TransformPoint(vertices[i]);
 
-                // World Space -> Viewport Space
                 Vector3 viewportPosition =
                     camera.WorldToViewportPoint(worldPosition);
 
-                // Записываем координаты проекции в UV
                 uvs[i] = new Vector2(
                     viewportPosition.x,
                     viewportPosition.y
