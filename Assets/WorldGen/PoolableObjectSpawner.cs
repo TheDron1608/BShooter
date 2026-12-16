@@ -1,5 +1,6 @@
 ﻿using Game.Pooling;
 using Game.Worlds;
+using System;
 using UnityEngine;
 
 namespace Game.WorldGen
@@ -7,7 +8,7 @@ namespace Game.WorldGen
     public class PoolableObjectSpawner : MonoBehaviour, IWorldPoolObj
     {
         [field: SerializeField] public PoolTypes SpawnType { get; private set; }
-        public PoolObject SpawnedObject { get; private set; } = null;
+        public PoolObject SpawnedStaticObject { get; private set; } = null;
         public bool SpawnOnInit = false;
 
         private World _world;
@@ -23,52 +24,59 @@ namespace Game.WorldGen
 
         public void OnPoolObjectStashed()
         {
-            if (SpawnedObject != null && !SpawnedObject.IsMovableObject)
+            if (SpawnedStaticObject != null && !SpawnedStaticObject.IsMovableObject)
             {
-                RemoveObject();
+                RemoveStaticObject();
             }
             _world = null;
         }
 
         public PoolObject SpawnObject()
         {
-            if (SpawnedObject != null) return null;
+            if (SpawnedStaticObject != null) throw new InvalidOperationException("spawner can not spawn any new objects if that spawner is holding static object, remove static object first");
 
-            SpawnedObject = PoolingManager.Instance.InitFreeObject(_world, SpawnType, transform.position, transform.rotation, transform);
-            if (SpawnedObject.IsMovableObject)
+            PoolObject newObject = PoolingManager.Instance.InitFreeObject(_world, SpawnType, transform.position, transform.rotation, transform);
+
+            if (newObject.IsMovableObject)
             {
-                SpawnedObject.transform.parent = _world.DynamicObjects;
+                newObject.transform.parent = _world.DynamicObjects;
+            }
+            else
+            {
+                SpawnedStaticObject = newObject;
             }
 
-            return SpawnedObject;
+            return newObject;
         }
 
         public PoolObject SpawnExistingObject(PoolObject spawnObject, bool overridePosition = true, bool overideRotation = true)
         {
-            if (SpawnedObject != null) return null;
+            if (SpawnedStaticObject != null) throw new InvalidOperationException("spawner can not spawn any new objects if that spawner is holding static object, remove static object first");
 
-            spawnObject.Spawner?.ForgetAboutObject();
             spawnObject.RemoveFromWorld();
 
             if (overridePosition) spawnObject.transform.position = transform.position;
             if (overideRotation) spawnObject.transform.rotation = transform.rotation;
-            spawnObject.transform.parent = spawnObject.IsMovableObject ? _world.DynamicObjects : transform;
 
-            spawnObject.SetWorld(_world, this);
+            if (spawnObject.IsMovableObject)
+            {
+                spawnObject.transform.parent = _world.DynamicObjects;
+            }
+            else
+            {
+                SpawnedStaticObject = spawnObject;
+                spawnObject.transform.parent = transform;
+            }
 
-            SpawnedObject = spawnObject;
+            spawnObject.SetWorld(_world);
+
             return spawnObject;
         }
 
-        public void RemoveObject()
+        public void RemoveStaticObject()
         {
-            PoolingManager.Instance.StashObject(SpawnedObject);
-            SpawnedObject = null;
-        }
-
-        public void ForgetAboutObject()
-        {
-            SpawnedObject = null;
+            PoolingManager.Instance.StashObject(SpawnedStaticObject);
+            SpawnedStaticObject = null;
         }
     }
 }

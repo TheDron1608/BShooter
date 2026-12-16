@@ -74,7 +74,7 @@ namespace Game.Pooling
                 randomStoredObj.transform.rotation = rotation;
                 randomStoredObj.transform.parent = parent;
 
-                randomStoredObj.SetWorld(world, null);
+                randomStoredObj.SetWorld(world);
 
                 randomStoredObj.gameObject.SetActive(true);
 

@@ -59,7 +59,7 @@ namespace Game.PlayerCharacter
                     }
                 }
             }
-
+            
             for (int i = 0; i < _worldGen.ActiveWorldChunks.Count; i++)
             {
                 if (!keepChunks.Contains(_worldGen.ActiveWorldChunks[i]))
@@ -67,6 +67,7 @@ namespace Game.PlayerCharacter
                     _worldGen.RemoveChunk(_worldGen.ActiveWorldChunks[i]);
                     i--;
                 }
+                Debug.Log(_worldGen);
             }
         }
 

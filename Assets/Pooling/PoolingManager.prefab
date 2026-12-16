@@ -63,7 +63,7 @@ MonoBehaviour:
     value:
       _prefabs:
       - {fileID: 1216555607933243806, guid: f1425d31b1e6bfd4198f309790048826, type: 3}
-      _starPoolSize: 2
+      _starPoolSize: 1
   - key: 300
     value:
       _prefabs:

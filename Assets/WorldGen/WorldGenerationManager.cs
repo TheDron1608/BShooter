@@ -51,11 +51,15 @@ namespace Game.WorldGen
         {
             if (player == null) throw new ArgumentNullException("player arg is null");
 
-            PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
-            PoolObject newWorldplayer = playerSpawner?.SpawnExistingObject(player, true, false);
+            WorldChunk randomChunk = ActiveWorldChunks.PickRandomItem();
+            if (randomChunk == null) throw new InvalidOperationException("not found any chunks at world: " + _world.name);
 
-            if (player == null) throw new InvalidOperationException("failed spawn player");
-            return player;
+            PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
+            if (playerSpawner == null) throw new InvalidOperationException("not found any valid player spawners at chunk: " + randomChunk.name);
+
+            PoolObject newWorldplayer = playerSpawner.SpawnExistingObject(player, true, false);
+            if (newWorldplayer == null) throw new InvalidOperationException("failed spawn player");
+            return newWorldplayer;
         }
 
         private WorldChunk TrySpawnChunk(Vector2Int chunkPosition, float yPosition)
@@ -96,9 +100,14 @@ namespace Game.WorldGen
         {
             if (chunk == null) return;
 
-            PoolingManager.Instance.StashObject(chunk.GetComponent<PoolObject>());
-
-            ActiveWorldChunks.Remove(chunk);
+            if (ActiveWorldChunks.Remove(chunk))
+            {
+                PoolingManager.Instance.StashObject(chunk.GetComponent<PoolObject>());
+            }
+            else
+            {
+                Debug.LogError("tried to remove chunk wich is not owned by world manager's world: " + _world.name);
+            }
         }
 
         public WorldChunk ExtendConnection(WorldChunkConnection connection)
