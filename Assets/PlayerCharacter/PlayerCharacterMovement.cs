@@ -1,11 +1,14 @@
-﻿using Unity.Mathematics;
+﻿using Game.Pooling;
+using Game.Worlds;
+using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Game.PlayerCharacter
 {
     [RequireComponent(typeof(CharacterController))]
-    public class PlayerCharacterMovement : MonoBehaviour
+    public class PlayerCharacterMovement : MonoBehaviour, IWorldPoolObj
     {
         public enum MovementTypes
         {
@@ -40,7 +43,7 @@ namespace Game.PlayerCharacter
 
         public MovementTypes CurrentMovementType { get; private set;}
 
-        private void Start()
+        private void Awake()
         {
             _mainCamera = GetComponentInChildren<Camera>();
             _characterController = GetComponent<CharacterController>();
@@ -72,6 +75,8 @@ namespace Game.PlayerCharacter
 
         private void HandleMovement(Vector2 moveVector)
         {
+            if (!_characterController.enabled) return;
+
             Vector3 forward = transform.TransformDirection(Vector3.forward);
             Vector3 right = transform.TransformDirection(Vector3.right);
 
@@ -131,6 +136,16 @@ namespace Game.PlayerCharacter
                 _moveDirection.y = JumpForce;
                 _jumpsLeft--;
             }
+        }
+
+        public void OnPoolObjectInitialized(World world)
+        {
+            _characterController.enabled = true;
+        }
+
+        public void OnPoolObjectStashed()
+        {
+            _characterController.enabled = false;
         }
 
         private void OnDestroy()

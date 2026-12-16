@@ -43,6 +43,21 @@ namespace Game.WorldGen
             return SpawnedObject;
         }
 
+        public PoolObject SpawnExistingObject(PoolObject spawnObject)
+        {
+            if (SpawnedObject != null) return null;
+
+            spawnObject.RemoveFromWorld();
+            spawnObject.transform.position = transform.position;
+            spawnObject.transform.rotation = transform.rotation;
+            spawnObject.transform.parent = spawnObject.IsMovableObject ? _world.DynamicObjects : transform;
+
+            spawnObject.SetWorld(_world);
+
+            SpawnedObject = spawnObject;
+            return spawnObject;
+        }
+
         public void RemoveObject()
         {
             PoolingManager.Instance.StashObject(SpawnedObject);

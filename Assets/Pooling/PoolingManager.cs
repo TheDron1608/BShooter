@@ -74,12 +74,7 @@ namespace Game.Pooling
                 randomStoredObj.transform.rotation = rotation;
                 randomStoredObj.transform.parent = parent;
 
-                randomStoredObj.transform.SetTagForAllChildren(world.Layer);
-
-                foreach (var poolInitializable in randomStoredObj.GetComponentsInChildren<IWorldPoolObj>())
-                {
-                    poolInitializable.OnPoolObjectInitialized(world);
-                }
+                randomStoredObj.SetWorld(world);
 
                 randomStoredObj.gameObject.SetActive(true);
 

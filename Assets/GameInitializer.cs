@@ -1,4 +1,5 @@
-﻿using Game.Worlds;
+﻿using Game.PlayerCharacter;
+using Game.Worlds;
 using UnityEngine;
 
 namespace Game
@@ -9,10 +10,10 @@ namespace Game
         private void Awake()
         {
             World startWorld = WorldsManager.Instance.InitWorld();
-            WorldsManager.Instance.SetMainWorld(startWorld);
-
             startWorld.WorldGen.InitWorld();
-            startWorld.WorldGen.InitPlayer();
+
+            WorldsManager.Instance.SetMainWorld(startWorld);
+            PlayersManager.Instance.InitMainPlayer(startWorld);
         }
     }
 }

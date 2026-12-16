@@ -24,6 +24,19 @@ namespace Game.Worlds
             Instance = this;
         }
 
+        public World GetUnusedWorld()
+        {
+            foreach (World world in Worlds)
+            {
+                if (MainWorld != world)
+                {
+                    return world;
+                }
+            }
+
+            return InitWorld();
+        }
+
         public World InitWorld()
         {
             World newWorld = Instantiate(_worldPrefab.gameObject, transform).GetComponent<World>();

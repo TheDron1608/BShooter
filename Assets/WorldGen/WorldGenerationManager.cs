@@ -16,18 +16,46 @@ namespace Game.WorldGen
 
         public void InitWorld()
         {
-            if (TrySpawnChunk(Vector2Int.zero, 0f) == null)
+            WorldChunk startChunk = TrySpawnChunk(Vector2Int.zero, 0f);
+            if (startChunk != null)
+            {
+                /*foreach (var startChunkConnection in startChunk.Connections)
+                {
+                    ExtendConnection(startChunkConnection);
+                }*/
+            }
+            else
             {
                 throw new InvalidOperationException("failed generate start chunk");
             }
         }
 
-        public void InitPlayer()
+        public void ResetWorld()
+        {
+            while (ActiveWorldChunks.Count > 0)
+            {
+                RemoveChunk(ActiveWorldChunks[0]);
+            }
+        }
+
+        public PoolObject InitPlayer()
         {
             PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
             PoolObject player = playerSpawner?.SpawnObject();
 
             if (player == null) throw new InvalidOperationException("failed spawn player");
+            return player;
+        }
+
+        public PoolObject InitExistingPlayer(PoolObject player)
+        {
+            if (player == null) throw new ArgumentNullException("player arg is null");
+
+            PoolableObjectSpawner playerSpawner = ActiveWorldChunks.PickRandomItem()?.SpawnPositions.Find(e => e.SpawnType == PoolTypes.PlayerCharacter);
+            PoolObject newWorldplayer = playerSpawner?.SpawnExistingObject(player);
+
+            if (player == null) throw new InvalidOperationException("failed spawn player");
+            return player;
         }
 
         private WorldChunk TrySpawnChunk(Vector2Int chunkPosition, float yPosition)

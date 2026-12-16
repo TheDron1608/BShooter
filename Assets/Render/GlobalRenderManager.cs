@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using Game.PlayerCharacter;
+using Game.Worlds;
+using UnityEngine;
 
 namespace Game.Render
 {
@@ -11,6 +13,17 @@ namespace Game.Render
         {
             if (Instance != null) throw new UnityException("GlobalRenderManager instance already exitsts");
             Instance = this;
+        }
+
+        public void ProcessCatacombsOfSolatisEffect()
+        {
+            World unusedWorld = WorldsManager.Instance.GetUnusedWorld();
+
+            unusedWorld.WorldGen.ResetWorld();
+            unusedWorld.WorldGen.InitWorld();
+            unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
+
+            WorldsManager.Instance.SetMainWorld(unusedWorld);
         }
 
         private void OnDestroy()
