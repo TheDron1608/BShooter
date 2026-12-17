@@ -826,6 +826,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PoolingManager
       objectReference: {fileID: 0}
+    - target: {fileID: 2160736897880511611, guid: d71ece07afa1d3e4e974ab5d0275dffa, type: 3}
+      propertyPath: '_pool.Array.data[0].value._prefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4047708677844898470, guid: 93ed69467f99dd44d9af56c02f8cec5f, type: 3}
     - target: {fileID: 4259509698018493452, guid: d71ece07afa1d3e4e974ab5d0275dffa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -818,6 +818,22 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 028bcabb164b0bb48870e328d0ff48b3, type: 2}
+    - target: {fileID: 6328149560162859322, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6328149560162859322, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4a18cfef546e5094ebf8a2054ea160b2, type: 2}
+    - target: {fileID: 6328149560162859322, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5726cdaefa835fd4fa4cc7dc1127a039, type: 2}
+    - target: {fileID: 6328149560162859322, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 028bcabb164b0bb48870e328d0ff48b3, type: 2}
     - target: {fileID: 7601402390450985016, guid: f9fc144ad2d81de498c15ffa28c124bb, type: 3}
       propertyPath: m_Name
       value: Visual

@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3136454847820674310, guid: 18a368ac0ad163040820f11daf47dc81, type: 3}
       propertyPath: SpawnOnInit
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3136454847820674310, guid: 18a368ac0ad163040820f11daf47dc81, type: 3}
       propertyPath: <SpawnType>k__BackingField

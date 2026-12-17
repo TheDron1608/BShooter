@@ -37,6 +37,7 @@ namespace Game.Render
             Instance = this;
 
             MainRenderTexture = new(Screen.width, Screen.height, MAIN_RENDER_DEPTH);
+            MainRenderTexture.wrapMode = TextureWrapMode.Repeat;
         }
 
         public void ProcessCatacombsOfSolatisEffect()
@@ -48,6 +49,8 @@ namespace Game.Render
             unusedWorld.WorldGen.ResetWorld();
             unusedWorld.WorldRender.InitRandomMaterialSet();
             unusedWorld.WorldGen.InitWorld();
+
+            PlayersManager.Instance.MainPlayerCharacter.CameraExtraData.CurrentRenderMode = PlayerCameraExtraData.RenderConfigModes.Solaris;
             unusedWorld.WorldGen.InitExistingPlayer(PlayersManager.Instance.MainPlayerCharacter);
             unusedWorld.WorldRender.SolarisAffectAllObjets(true, PlayersManager.Instance.MainPlayerCharacter.Camera);
 

@@ -35,6 +35,19 @@ namespace Game.WorldGen
             return false;
         }
 
+        public List<PoolableObjectSpawner> PickSpawnersByType(PoolTypes poolType)
+        {
+            List<PoolableObjectSpawner> result = new();
+            foreach (var spawner in SpawnPositions)
+            {
+                if (spawner.SpawnType == poolType)
+                {
+                    result.Add(spawner);
+                }
+            }
+            return result;
+        }
+
         public void OnPoolObjectInitialized(World world)
         {
             
@@ -57,7 +70,7 @@ namespace Game.WorldGen
                 {
                     foreach (var multiMeshHandler in spawner.SpawnedStaticObject.GetComponentsInChildren<MultiMeshHandler>())
                     {
-                        multiMeshHandler.SetSolarisAffected(value);
+                        multiMeshHandler.SetSolarisAffected(value, viewer);
                     }
                 }
             }

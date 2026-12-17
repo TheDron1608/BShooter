@@ -200,6 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.PlayerCharacter.PlayerCharacterController
   <Camera>k__BackingField: {fileID: 1482072766641048586}
+  <CameraExtraData>k__BackingField: {fileID: 3228379188114038727}
 --- !u!143 &6284405121850171690
 CharacterController:
   m_ObjectHideFlags: 0
@@ -224,7 +225,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.325, z: 0}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!114 &6721659554494295879
 MonoBehaviour:
   m_ObjectHideFlags: 0

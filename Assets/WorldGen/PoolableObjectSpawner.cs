@@ -49,14 +49,14 @@ namespace Game.WorldGen
             return newObject;
         }
 
-        public PoolObject SpawnExistingObject(PoolObject spawnObject, bool overridePosition = true, bool overideRotation = true)
+        public PoolObject SpawnExistingObject(PoolObject spawnObject)
         {
             if (SpawnedStaticObject != null) throw new InvalidOperationException("spawner can not spawn any new objects if that spawner is holding static object, remove static object first");
 
             spawnObject.RemoveFromWorld();
 
-            if (overridePosition) spawnObject.transform.position = transform.position;
-            if (overideRotation) spawnObject.transform.rotation = transform.rotation;
+            spawnObject.transform.position = transform.position;
+            spawnObject.transform.rotation = transform.rotation;
 
             if (spawnObject.IsMovableObject)
             {
